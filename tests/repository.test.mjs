@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import fs from 'node:fs';
+const values=new Map();const storage={get length(){return values.size},key:i=>[...values.keys()][i],getItem:k=>values.has(k)?values.get(k):null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};const context={localStorage:storage,window:{},Date,fetch};vm.createContext(context);vm.runInContext(fs.readFileSync(new URL('../dist/data-repository.js',import.meta.url),'utf8'),context);const repo=context.window.AEUStore;
+test('repository JSON qiymatni saqlaydi va o‘qiydi',()=>{repo.set('aeu-test',{ok:true});assert.equal(repo.get('aeu-test').ok,true)});
+test('faqat aeu prefiksli ma’lumotni export qiladi',()=>{storage.setItem('other','1');const out=repo.exportAll();assert.equal(out.schemaVersion,1);assert.equal(out.data['aeu-test'].ok,true);assert.equal(out.data.other,undefined)});

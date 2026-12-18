@@ -1,0 +1,2003 @@
+{
+  "schemaVersion": 1,
+  "source": "Backend AI Engineer Roadmap",
+  "importedAt": "2026-12-18T08:08:50.196Z",
+  "stages": [
+    {
+      "id": "stage-1",
+      "number": 1,
+      "title": "Python va dasturlash poydevori",
+      "topics": [
+        {
+          "id": "python-syntax",
+          "title": "Python sintaksisi",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-collections",
+          "title": "list, dict, set, tuple",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-functions",
+          "title": "function, scope, argumentlar",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-oop",
+          "title": "OOP: class, inheritance, composition",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-exceptions",
+          "title": "exception handling",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-modules-packages",
+          "title": "modules va packages",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-files-json",
+          "title": "file va JSON bilan ishlash",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-type-hints",
+          "title": "type hints",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-iterators-generators",
+          "title": "iterator, generator",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-decorators",
+          "title": "decorator",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "python-context-managers",
+          "title": "context manager",
+          "level": "A",
+          "source": "lesson"
+        },
+        {
+          "id": "stage-1-cpu-bound-va-i-o-bound",
+          "title": "CPU-bound va I/O-bound",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-concurrency-va-parallelism",
+          "title": "Concurrency va parallelism",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-asyncio",
+          "title": "AsyncIO",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-blocking-va-non-blocking-i-o",
+          "title": "Blocking va non-blocking I/O",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-clean-code",
+          "title": "clean code",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-git-va-github",
+          "title": "Git va GitHub",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-terminal-linux-asoslari",
+          "title": "terminal/Linux asoslari",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-dsa-asoslari",
+          "title": "DSA asoslari",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-venv",
+          "title": "venv",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-pip",
+          "title": "pip",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-pyproject-toml",
+          "title": "pyproject.toml",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-environment-variables",
+          "title": "environment variables",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-logging",
+          "title": "logging",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-debugging",
+          "title": "debugging",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-pytest",
+          "title": "pytest",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-unit-test-va-integration-test",
+          "title": "unit test va integration test",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-http-qanday-ishlashi",
+          "title": "HTTP qanday ishlashi",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-json-serialization",
+          "title": "JSON serialization",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-gil-global-interpreter-lock",
+          "title": "GIL (Global Interpreter Lock)",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-threading-va-multiprocessing",
+          "title": "Threading va multiprocessing",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-python-memory-management",
+          "title": "Python memory management",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-profiling-va-benchmarking",
+          "title": "Profiling va benchmarking",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-packaging",
+          "title": "Packaging",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-go-yoki-typescript",
+          "title": "Go yoki TypeScript",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-bash-scripting",
+          "title": "Bash scripting",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-design-patternlar",
+          "title": "design patternlar",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-json-yoki-sqlite-da-saqlash",
+          "title": "JSON yoki SQLite’da saqlash;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-test-yozish",
+          "title": "test yozish;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-1-github-ga-joylash",
+          "title": "GitHub’ga joylash.",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "CLI Task Manager",
+        "details": [
+          "task qo‘shish",
+          "o‘chirish",
+          "JSON yoki SQLite’da saqlash",
+          "test yozish",
+          "GitHub’ga joylash"
+        ]
+      }
+    },
+    {
+      "id": "stage-2",
+      "number": 2,
+      "title": "Backend core",
+      "topics": [
+        {
+          "id": "stage-2-tcp-ip-asoslari-ip-port-socket-va-client-server-aloqa",
+          "title": "TCP/IP asoslari: IP, port, socket va client-server aloqa",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-dns-domen-nomi-ip-manzilga-qanday-aylanishi",
+          "title": "DNS: domen nomi IP manzilga qanday aylanishi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-tcp-connection-tls-https-va-http-request-yo-li",
+          "title": "TCP connection, TLS/HTTPS va HTTP request yo‘li",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-http-methodlar-get-post-put-patch-delete",
+          "title": "HTTP methodlar: GET, POST, PUT, PATCH, DELETE",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-status-code-lar",
+          "title": "status code’lar",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-headers-cookies",
+          "title": "headers, cookies",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-request-response",
+          "title": "request/response",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-rest-api-design",
+          "title": "REST API design",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-pagination-filtering-sorting",
+          "title": "pagination, filtering, sorting",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-api-versioning",
+          "title": "API versioning",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-idempotency",
+          "title": "idempotency",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-error-handling",
+          "title": "error handling",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-authentication-va-authorization-farqi",
+          "title": "authentication va authorization farqi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-routing",
+          "title": "routing",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-dependency-injection",
+          "title": "dependency injection",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-request-validation",
+          "title": "request validation",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-response-models",
+          "title": "response models",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-middleware",
+          "title": "middleware",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-exception-handlers",
+          "title": "exception handlers",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-async-endpointlar",
+          "title": "async endpointlar",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-background-tasklar",
+          "title": "background tasklar",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-openapi-swagger",
+          "title": "OpenAPI/Swagger",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-select-insert-update-delete",
+          "title": "SELECT, INSERT, UPDATE, DELETE",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-join",
+          "title": "JOIN",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-relationship",
+          "title": "relationship",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-primary-key-va-foreign-key",
+          "title": "primary key va foreign key",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-index",
+          "title": "index",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-transaction",
+          "title": "transaction",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-normalization",
+          "title": "normalization",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-query-optimization",
+          "title": "query optimization",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-explain",
+          "title": "EXPLAIN",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-connection-pooling",
+          "title": "connection pooling",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-database-migration",
+          "title": "database migration",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-pydantic",
+          "title": "Pydantic",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-sqlalchemy",
+          "title": "SQLAlchemy",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-alembic",
+          "title": "Alembic",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-jwt",
+          "title": "JWT",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-oauth2-asoslari",
+          "title": "OAuth2 asoslari",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-role-based-access-control",
+          "title": "role-based access control",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-password-hashing",
+          "title": "password hashing",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-cors",
+          "title": "CORS",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-rate-limiting",
+          "title": "rate limiting",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-api-testlash",
+          "title": "API testlash",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-websocket",
+          "title": "WebSocket",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-server-sent-events",
+          "title": "Server-Sent Events",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-file-upload",
+          "title": "file upload",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-email-yuborish",
+          "title": "email yuborish",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-object-storage",
+          "title": "object storage",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-webhook",
+          "title": "webhook",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-graphql-tushunchasi",
+          "title": "GraphQL tushunchasi",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-django-va-django-rest-framework",
+          "title": "Django va Django REST Framework",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-grpc",
+          "title": "gRPC",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-event-driven-architecture",
+          "title": "event-driven architecture",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-domain-driven-design",
+          "title": "Domain-Driven Design",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-registration-login",
+          "title": "registration/login;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-jwt-authentication",
+          "title": "JWT authentication;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-user-role-lari",
+          "title": "user role’lari;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-crud",
+          "title": "CRUD;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-postgresql",
+          "title": "PostgreSQL;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-migration",
+          "title": "migration;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-validation",
+          "title": "validation;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-pagination",
+          "title": "pagination;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-2-unit-va-integration-testlar",
+          "title": "unit va integration testlar.",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "Auth + CRUD REST API",
+        "details": [
+          "registration/login",
+          "JWT authentication",
+          "user role’lari",
+          "CRUD",
+          "PostgreSQL",
+          "migration",
+          "validation",
+          "pagination",
+          "unit va integration testlar"
+        ]
+      }
+    },
+    {
+      "id": "stage-3",
+      "number": 3,
+      "title": "Production backend",
+      "topics": [
+        {
+          "id": "stage-3-dockerfile",
+          "title": "Dockerfile",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-docker-image-va-container",
+          "title": "Docker image va container",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-docker-compose",
+          "title": "Docker Compose",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-environment-variables",
+          "title": "environment variables",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-secrets-bilan-ishlash",
+          "title": "secrets bilan ishlash",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-application-logging",
+          "title": "application logging",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-health-check",
+          "title": "health check",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-retry-va-timeout",
+          "title": "retry va timeout",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-caching",
+          "title": "caching",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-api-security",
+          "title": "API security",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-deployment-jarayoni",
+          "title": "deployment jarayoni",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-system-design-asoslari",
+          "title": "System design asoslari",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-session-storage",
+          "title": "session storage",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-ttl",
+          "title": "TTL",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-rate-limiting",
+          "title": "rate limiting",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-distributed-lock-tushunchasi",
+          "title": "distributed lock tushunchasi",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-celery-yoki-dramatiq",
+          "title": "Celery yoki Dramatiq",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-redis-rabbitmq",
+          "title": "Redis/RabbitMQ",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-task-queue",
+          "title": "task queue",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-retry",
+          "title": "retry",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-scheduled-jobs",
+          "title": "scheduled jobs",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-dead-letter-queue-tushunchasi",
+          "title": "dead-letter queue tushunchasi",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-github-actions",
+          "title": "GitHub Actions",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-lint",
+          "title": "lint",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-tests",
+          "title": "tests",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-docker-build",
+          "title": "Docker build",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-automated-deployment",
+          "title": "automated deployment",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-nginx",
+          "title": "Nginx",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-reverse-proxy",
+          "title": "reverse proxy",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-load-balancer",
+          "title": "load balancer",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-aws-ec2",
+          "title": "AWS EC2",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-aws-rds",
+          "title": "AWS RDS",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-aws-s3",
+          "title": "AWS S3",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-aws-iam",
+          "title": "AWS IAM",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-aws-cloudwatch",
+          "title": "AWS CloudWatch",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-kubernetes",
+          "title": "Kubernetes",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-terraform",
+          "title": "Terraform",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-kafka",
+          "title": "Kafka",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-distributed-systems",
+          "title": "distributed systems",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-3-service-mesh",
+          "title": "service mesh",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "Document Processing Service",
+        "details": []
+      }
+    },
+    {
+      "id": "stage-4",
+      "number": 4,
+      "title": "AI va Machine Learning asoslari",
+      "topics": [
+        {
+          "id": "stage-4-train-validation-test-farqi",
+          "title": "train, validation, test farqi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-overfitting-va-underfitting",
+          "title": "overfitting va underfitting",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-classification-va-regression",
+          "title": "classification va regression",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-feature-va-label",
+          "title": "feature va label",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-precision-recall-f1",
+          "title": "precision, recall, F1",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-cosine-similarity",
+          "title": "cosine similarity",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-vector-va-embedding-tushunchasi",
+          "title": "vector va embedding tushunchasi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-model-inference",
+          "title": "model inference",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-batch-processing",
+          "title": "batch processing",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-latency-va-throughput",
+          "title": "latency va throughput",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-ai-natijasi-deterministic-emasligi",
+          "title": "AI natijasi deterministic emasligi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-numpy",
+          "title": "NumPy",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-pandas",
+          "title": "Pandas",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-scikit-learn",
+          "title": "scikit-learn",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-jupyter-notebook",
+          "title": "Jupyter Notebook",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-data-cleaning",
+          "title": "data cleaning",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-basic-visualization",
+          "title": "basic visualization",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-model-evaluation",
+          "title": "model evaluation",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-linear-algebra-asoslari",
+          "title": "linear algebra asoslari",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-probability-va-statistics",
+          "title": "probability va statistics",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-gradient-descent",
+          "title": "gradient descent",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-neural-network-qanday-ishlashi",
+          "title": "neural network qanday ishlashi",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-transformer-arxitekturasining-umumiy-ishlashi",
+          "title": "transformer arxitekturasining umumiy ishlashi",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-pytorch",
+          "title": "PyTorch",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-model-training",
+          "title": "model training",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-gpu-cuda",
+          "title": "GPU/CUDA",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-fine-tuning",
+          "title": "fine-tuning",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-lora-qlora",
+          "title": "LoRA/QLoRA",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-modelni-noldan-o-qitish",
+          "title": "modelni noldan o‘qitish",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-4-modelni-backendga-integratsiya-qilish",
+          "title": "modelni backendga integratsiya qilish",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "Predictive Model API",
+        "details": []
+      }
+    },
+    {
+      "id": "stage-5",
+      "number": 5,
+      "title": "LLM Engineering",
+      "topics": [
+        {
+          "id": "stage-5-token",
+          "title": "token",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-context-window",
+          "title": "context window",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-system-user-message",
+          "title": "system/user message",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-temperature",
+          "title": "temperature",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-hallucination",
+          "title": "hallucination",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-structured-output",
+          "title": "structured output",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-tool-function-calling",
+          "title": "tool/function calling",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-streaming",
+          "title": "streaming",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-prompt-injection",
+          "title": "prompt injection",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-token-va-api-xarajatlari",
+          "title": "token va API xarajatlari",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-rate-limit",
+          "title": "rate limit",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-timeout-va-retry",
+          "title": "timeout va retry",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-model-fallback",
+          "title": "model fallback",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-aniq-instruction-yozish",
+          "title": "aniq instruction yozish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-context-ajratish",
+          "title": "context ajratish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-few-shot-misollar",
+          "title": "few-shot misollar",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-json-schema",
+          "title": "JSON schema",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-prompt-versioning",
+          "title": "prompt versioning",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-output-validation",
+          "title": "output validation",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-promptlarni-testlash",
+          "title": "promptlarni testlash",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-async-api-call",
+          "title": "async API call",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-streaming-response",
+          "title": "streaming response",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-structured-json-response",
+          "title": "structured JSON response",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-error-handling",
+          "title": "error handling",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-retry-backoff",
+          "title": "retry/backoff",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-logging",
+          "title": "logging",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-usage-va-cost-tracking",
+          "title": "usage va cost tracking",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-framework-siz-agent-loop-yozish",
+          "title": "framework’siz agent loop yozish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-model-qarori-tool-chaqiruvi-tool-natijasi-keyingi-qaror-oqim",
+          "title": "model qarori → tool chaqiruvi → tool natijasi → keyingi qaror oqimi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-tool-chaining-va-tool-xatolarini-boshqarish",
+          "title": "tool chaining va tool xatolarini boshqarish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-short-term-state-va-persistent-state",
+          "title": "short-term state va persistent state",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-maksimal-qadam-va-token-xarajat-limiti",
+          "title": "maksimal qadam va token/xarajat limiti",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-timeout-retry-fallback-va-loopdan-xavfsiz-chiqish",
+          "title": "timeout, retry, fallback va loopdan xavfsiz chiqish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-human-in-the-loop-xavfli-amal-oldidan-odam-tasdig-i",
+          "title": "human-in-the-loop: xavfli amal oldidan odam tasdig‘i",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-openai-api-yoki-boshqa-model-provider",
+          "title": "OpenAI API yoki boshqa model provider",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-hugging-face-asoslari",
+          "title": "Hugging Face asoslari",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-langchain-yoki-llamaindex-dan-bittasi",
+          "title": "LangChain yoki LlamaIndex’dan bittasi",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-prompt-template",
+          "title": "prompt template",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-conversation-history",
+          "title": "conversation history",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-tool-calling",
+          "title": "tool calling",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-guardrail",
+          "title": "guardrail",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-output-parser",
+          "title": "output parser",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-semantic-caching",
+          "title": "semantic caching",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-prompt-caching",
+          "title": "prompt caching",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-token-optimizatsiyasi-promptni-qisqartirish-kontekstni-tanla",
+          "title": "token optimizatsiyasi: promptni qisqartirish, kontekstni tanlash va model routing",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-model-context-protocol-mcp",
+          "title": "Model Context Protocol (MCP)",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-multi-agent-tushunchasi",
+          "title": "multi-agent tushunchasi",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-local-llm",
+          "title": "local LLM",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-ollama",
+          "title": "Ollama",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-model-routing",
+          "title": "model routing",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-multimodal-model",
+          "title": "multimodal model",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-speech-to-text",
+          "title": "speech-to-text",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-fine-tuning",
+          "title": "fine-tuning",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-model-quantization",
+          "title": "model quantization",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-vllm",
+          "title": "vLLM",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-self-hosted-inference",
+          "title": "self-hosted inference",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-gpu-serving",
+          "title": "GPU serving",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-5-advanced-agent-orchestration",
+          "title": "advanced agent orchestration",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "Receipt-to-JSON API",
+        "details": []
+      }
+    },
+    {
+      "id": "stage-6",
+      "number": 6,
+      "title": "RAG tizimlari",
+      "topics": [
+        {
+          "id": "stage-6-embedding",
+          "title": "embedding",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-vector-similarity",
+          "title": "vector similarity",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-document-loading",
+          "title": "document loading",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-text-cleaning",
+          "title": "text cleaning",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-chunking",
+          "title": "chunking",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-metadata",
+          "title": "metadata",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-indexing",
+          "title": "indexing",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-retrieval",
+          "title": "retrieval",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-context-construction",
+          "title": "context construction",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-citation-source-qaytarish",
+          "title": "citation/source qaytarish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-hallucinationni-kamaytirish",
+          "title": "hallucinationni kamaytirish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-retrieval-evaluation",
+          "title": "retrieval evaluation",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-retrieval-eval-metrikalari-recall-k-precision-k-va-mrr",
+          "title": "retrieval eval metrikalari: recall@k, precision@k va MRR",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-golden-savol-hujjat-datasetini-yaratish",
+          "title": "golden savol–hujjat datasetini yaratish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-pgvector",
+          "title": "pgvector",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-postgresql-full-text-search",
+          "title": "PostgreSQL full-text search",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-hybrid-search",
+          "title": "hybrid search",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-reranking",
+          "title": "reranking",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-query-rewriting",
+          "title": "query rewriting",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-access-control",
+          "title": "access control",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-duplicate-detection",
+          "title": "duplicate detection",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-incremental-indexing",
+          "title": "incremental indexing",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-qdrant",
+          "title": "Qdrant",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-pinecone",
+          "title": "Pinecone",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-weaviate",
+          "title": "Weaviate",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-elasticsearch-opensearch",
+          "title": "Elasticsearch/OpenSearch",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-parent-child-retrieval",
+          "title": "parent-child retrieval",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-multi-query-retrieval",
+          "title": "multi-query retrieval",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-knowledge-graph",
+          "title": "knowledge graph",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-graphrag",
+          "title": "GraphRAG",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-multimodal-rag",
+          "title": "multimodal RAG",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-advanced-reranker",
+          "title": "advanced reranker",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-distributed-vector-search",
+          "title": "distributed vector search",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-pdf-docx-yuklash",
+          "title": "PDF/DOCX yuklash;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-background-processing",
+          "title": "background processing;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-chunking-va-embedding",
+          "title": "chunking va embedding;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-pgvector-da-saqlash",
+          "title": "pgvector’da saqlash;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-savol-javob",
+          "title": "savol-javob;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-manbani-ko-rsatish",
+          "title": "manbani ko‘rsatish;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-foydalanuvchilar-bo-yicha-document-permission",
+          "title": "foydalanuvchilar bo‘yicha document permission;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-streaming-response",
+          "title": "streaming response;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-6-feedback-yig-ish",
+          "title": "feedback yig‘ish.",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "AI Knowledge Base",
+        "details": [
+          "PDF/DOCX yuklash",
+          "background processing",
+          "chunking va embedding",
+          "pgvector’da saqlash",
+          "savol-javob",
+          "manbani ko‘rsatish",
+          "foydalanuvchilar bo‘yicha document permission",
+          "streaming response",
+          "feedback yig‘ish"
+        ]
+      }
+    },
+    {
+      "id": "stage-7",
+      "number": 7,
+      "title": "AI evaluation, security va observability",
+      "topics": [
+        {
+          "id": "stage-7-ai-output-evaluation",
+          "title": "AI output evaluation",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-test-dataset-yaratish",
+          "title": "test dataset yaratish",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-regression-testing",
+          "title": "regression testing",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-prompt-injection-himoyasi",
+          "title": "prompt injection himoyasi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-input-output-validation",
+          "title": "input/output validation",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-sensitive-data-va-pii",
+          "title": "sensitive data va PII",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-secret-management",
+          "title": "secret management",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-authentication-authorization",
+          "title": "authentication/authorization",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-cost-monitoring",
+          "title": "cost monitoring",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-latency-monitoring",
+          "title": "latency monitoring",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-model-va-prompt-versioning",
+          "title": "model va prompt versioning",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-user-feedback",
+          "title": "user feedback",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-llm-as-judge",
+          "title": "LLM-as-judge",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-judge-bias-position-bias-va-inson-bahosi-bilan-kalibratsiya",
+          "title": "judge bias, position bias va inson bahosi bilan kalibratsiya",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-pii-himoyasi",
+          "title": "PII himoyasi",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-loglarni-tozalash-prompt-token-header-va-secretlarni-raw-hol",
+          "title": "loglarni tozalash: prompt, token, header va secretlarni raw holatda yozmaslik",
+          "level": "A",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-opentelemetry",
+          "title": "OpenTelemetry",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-sentry",
+          "title": "Sentry",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-prometheus-grafana-asoslari",
+          "title": "Prometheus/Grafana asoslari",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-structured-logging",
+          "title": "structured logging",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-tracing",
+          "title": "tracing;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-evaluation-pipeline",
+          "title": "evaluation pipeline",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-rate-limiting",
+          "title": "rate limiting",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-audit-log",
+          "title": "audit log",
+          "level": "B",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-adversarial-testing",
+          "title": "adversarial testing",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-red-teaming",
+          "title": "red teaming",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-data-retention-policy",
+          "title": "data retention policy",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-content-moderation",
+          "title": "content moderation",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-compliance-asoslari",
+          "title": "compliance asoslari",
+          "level": "C",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-arize-phoenix",
+          "title": "Arize Phoenix",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-langfuse",
+          "title": "Langfuse",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-mlflow",
+          "title": "MLflow",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-evidently",
+          "title": "Evidently",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-model-drift-monitoring",
+          "title": "model drift monitoring",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-token-cost-tracking",
+          "title": "token cost tracking;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-eval-dataset",
+          "title": "eval dataset;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-automatic-evaluation",
+          "title": "automatic evaluation;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-prompt-versioning",
+          "title": "prompt versioning;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-feedback-dashboard",
+          "title": "feedback dashboard;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-injection-testlari",
+          "title": "injection testlari;",
+          "level": "D",
+          "source": "roadmap"
+        },
+        {
+          "id": "stage-7-monitoring-qo-shiladi",
+          "title": "monitoring qo‘shiladi.",
+          "level": "D",
+          "source": "roadmap"
+        }
+      ],
+      "project": {
+        "title": "Observability qatlami — oldingi AI Knowledge Base loyihasiga",
+        "details": [
+          "tracing",
+          "token cost tracking",
+          "eval dataset",
+          "automatic evaluation",
+          "prompt versioning",
+          "feedback dashboard",
+          "injection testlari",
+          "monitoring qo‘shiladi"
+        ]
+      }
+    }
+  ]
+}

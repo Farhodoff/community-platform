@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07130f" />
+  <meta name="description" content="AI Engineering Uzbekistan — o‘rganish, loyihalar va imkoniyatlar markazi." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/p1.css" />
+  <link rel="stylesheet" href="/p2.css" />
+  <link rel="stylesheet" href="/p3.css" />
+  <link rel="stylesheet" href="/p4.css" />
+  <link rel="stylesheet" href="/p5.css" />
+  <title>AI Engineering Uzbekistan</title>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Asosiy kontentga o‘tish</a>
+  <div id="networkStatus" class="network-status" role="status" hidden></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Bosh sahifa">
+        <span class="brand-mark">AI</span>
+        <span><strong>AI Engineering</strong><small>Uzbekistan</small></span>
+      </a>
+      <nav id="mainNav" aria-label="Asosiy menyu">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Boshqaruv paneli</button>
+        <button class="nav-item" data-view="roadmap"><span>◫</span> O‘quv yo‘li</button>
+        <button class="nav-item" data-view="challenges"><span>✓</span> Haftalik challenge</button>
+        <button class="nav-item" data-view="projects"><span>◇</span> Jamoaviy loyihalar</button>
+        <button class="nav-item" data-view="jobs"><span>▣</span> Vakansiyalar</button>
+        <button class="nav-item" data-view="community"><span>◎</span> Community</button>
+        <button class="nav-item" data-view="studio"><span>✦</span> Post yordamchisi</button>
+        <button class="nav-item" data-view="integrations"><span>⌘</span> Integratsiyalar</button>
+      </nav>
+      <div class="sidebar-card">
+        <span class="online-dot"></span>
+        <div><strong>Community faol</strong><small>Birga o‘rganamiz, birga quramiz.</small></div>
+      </div>
+    </aside>
+
+    <main id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+        <div class="search-wrap">
+          <span>⌕</span><input id="globalSearch" type="search" placeholder="Mavzu, loyiha yoki vakansiya qidiring..." />
+          <kbd>⌘ K</kbd>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" aria-label="Rang rejimini almashtirish">◐</button>
+          <button class="avatar" aria-label="Profil">F</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="dashboard">
+          <div class="hero">
+            <div>
+              <span class="eyebrow">AI ENGINEERING UZBEKISTAN</span>
+              <h1>Kelajakni kutmang.<br><em>Uni birga quring.</em></h1>
+              <p>Python poydevoridan production AI tizimlarigacha — tartibli o‘rganing, amalda sinang va jamoa bilan rivojlaning.</p>
+              <div class="hero-actions">
+                <button class="primary-button" data-go="roadmap">O‘qishni davom ettirish</button>
+                <button class="secondary-button" data-go="projects">Loyihalarni ko‘rish</button>
+              </div>
+            </div>
+            <div class="orbit" aria-hidden="true"><span class="orbit-core">UZ</span><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card"><span>Umumiy progress</span><strong id="overallPercent">0%</strong><div class="progress"><i id="overallBar"></i></div><small id="overallMeta">0 ta mavzu yakunlandi</small></article>
+            <article class="stat-card"><span>Haftalik vazifalar</span><strong id="weeklyDone">0/0</strong><div class="progress"><i id="weeklyBar"></i></div><small>Joriy sprint natijasi</small></article>
+            <article class="stat-card"><span>Faol loyihalar</span><strong id="activeProjects">0</strong><small>Jamoa bilan ishlab chiqilmoqda</small></article>
+            <article class="stat-card accent"><span>Ochiq vakansiyalar</span><strong id="openJobs">0</strong><small>Tanlangan yo‘nalishlar bo‘yicha</small></article>
+          </div>
+
+          <div class="insights-grid">
+            <article class="panel streak-panel"><div><span class="eyebrow">KUNLIK FAOLLIK</span><h3><strong id="streakCount">0</strong> kunlik streak</h3><p class="muted" id="streakMessage">Bugungi birinchi vazifani yakunlang.</p></div><div class="streak-flame" aria-hidden="true">◆</div></article>
+            <article class="panel"><div class="panel-head"><div><span class="eyebrow">SO‘NGGI 7 KUN</span><h3>O‘rganish faolligi</h3></div><strong id="weeklyActivityTotal">0 ta</strong></div><div class="activity-chart" id="activityChart" aria-label="Haftalik faollik grafigi"></div></article>
+            <article class="panel"><div class="panel-head"><div><span class="eyebrow">DAVOM ETTIRISH</span><h3>Oxirgi dars</h3></div></div><div id="lastLessonCard" class="last-lesson-card"></div></article>
+          </div>
+
+          <section class="panel planning-panel"><div class="panel-head"><div><span class="eyebrow">REJA VA INTIZOM</span><h3>Faollik kalendari va eslatmalar</h3></div><button class="primary-button" id="addReminder">+ Eslatma</button></div><div class="planning-grid"><div><h4>Oxirgi 28 kun</h4><div class="heatmap" id="activityHeatmap"></div></div><div><h4>Yaqin deadline’lar</h4><div id="reminderList" class="reminder-list"></div></div></div></section>
+
+          <div class="section-heading"><div><span class="eyebrow">BUGUNGI YO‘NALISH</span><h2>Davom etishga tayyor</h2></div><button class="text-button" data-go="roadmap">Barcha bosqichlar</button></div>
+          <div class="continue-grid" id="continueGrid"></div>
+
+          <div class="dashboard-columns">
+            <section class="panel"><div class="panel-head"><div><span class="eyebrow">7 KUNLIK SPRINT</span><h3>Haftalik challenge</h3></div><button class="text-button" data-go="challenges">Ochish</button></div><div id="miniChallenges"></div></section>
+            <section class="panel"><div class="panel-head"><div><span class="eyebrow">COMMUNITY PULSE</span><h3>Yangi imkoniyatlar</h3></div></div><div id="activityFeed"></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="roadmap">
+          <div class="page-intro"><div><span class="eyebrow">BOSQICHMA-BOSQICH</span><h1>AI Engineer Roadmap</h1><p>Har bir mavzuni yakunlang. Natijangiz avtomatik saqlanadi.</p></div><div class="ring" id="roadmapRing"><span>0%</span></div></div>
+          <div class="filter-row" id="roadmapFilters"><button class="chip active" data-filter="all">Barchasi</button><button class="chip" data-filter="current">Davom etmoqda</button><button class="chip" data-filter="done">Yakunlangan</button></div>
+          <div class="roadmap-layout"><div class="stage-list" id="stageList"></div><aside class="topic-panel" id="topicPanel"></aside></div>
+        </section>
+
+        <section class="view" id="challenges">
+          <div class="page-intro"><div><span class="eyebrow">AMALIY O‘RGANISH</span><h1>Haftalik challenge</h1><p>Har hafta kichik natija. Har oy ishlaydigan loyiha.</p></div><div class="hero-actions compact-actions"><button class="secondary-button" id="addChallenge">+ Vazifa qo‘shish</button><button class="primary-button" id="resetWeek">Yangi haftani boshlash</button></div></div>
+          <div class="week-banner"><div><span>JORIY SPRINT</span><h2>Backend API poydevori</h2><p>HTTP, FastAPI va PostgreSQL bilan ishlaydigan mini-servis yarating.</p></div><strong id="challengePercent">0%</strong></div>
+          <div class="challenge-list" id="challengeList"></div>
+        </section>
+
+        <section class="view" id="projects">
+          <div class="page-intro"><div><span class="eyebrow">BUILD IN PUBLIC</span><h1>Jamoaviy loyihalar</h1><p>G‘oyadan productiongacha — holat, stack va keyingi vazifani boshqaring.</p></div><button class="primary-button" id="addProject">+ Loyiha qo‘shish</button></div>
+          <div class="filter-row" id="projectFilters"><button class="chip active" data-filter="all">Barchasi</button><button class="chip" data-filter="idea">G‘oya</button><button class="chip" data-filter="active">Jarayonda</button><button class="chip" data-filter="review">Tekshiruvda</button><button class="chip" data-filter="done">Yakunlangan</button></div>
+          <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <section class="view" id="jobs">
+          <div class="page-intro"><div><span class="eyebrow">CAREER HUB</span><h1>Vakansiyalar</h1><p>Yo‘nalish, daraja va ish formatiga mos imkoniyatlarni toping.</p></div></div>
+          <div class="job-toolbar"><input id="jobSearch" type="search" placeholder="Lavozim yoki kompaniya..." /><select id="jobTrack"><option value="all">Barcha yo‘nalishlar</option><option>AI Engineering</option><option>Backend</option><option>Machine Learning</option><option>DevOps</option></select><select id="jobLevel"><option value="all">Barcha darajalar</option><option>Intern</option><option>Junior</option><option>Middle</option></select><select id="jobMode"><option value="all">Barcha formatlar</option><option>Remote</option><option>Hybrid</option><option>On-site</option></select></div>
+          <div class="filter-row"><button class="chip active" id="allJobsFilter">Barcha vakansiyalar</button><button class="chip" id="savedJobsFilter">★ Saqlanganlar</button></div>
+          <div class="job-list" id="jobList"></div>
+        </section>
+
+        <section class="view" id="community">
+          <div class="page-intro"><div><span class="eyebrow">COMMUNITY HUB</span><h1>Kontent va jamoa</h1><p>Post tayyorlang, draftlarni boshqaring va community rollarini tartibga soling.</p></div><button class="primary-button" id="newCommunityPost">+ Yangi post</button></div>
+          <div class="community-tabs" role="tablist"><button class="chip active" data-community-tab="posts">Post tayyorlash</button><button class="chip" data-community-tab="drafts">Draftlar <span id="draftCount">0</span></button><button class="chip" data-community-tab="members">A’zolar <span id="memberCount">0</span></button></div>
+
+          <div class="community-pane active" id="community-posts">
+            <div class="template-grid" id="templateGrid"></div>
+            <div class="community-composer-grid">
+              <form class="panel community-form" id="communityPostForm" novalidate>
+                <input id="communityDraftId" type="hidden" />
+                <div class="panel-head"><div><span class="eyebrow">POST EDITOR</span><h3 id="communityFormTitle">Yangi post</h3></div><span class="autosave-state" id="autosaveState">Tayyor</span></div>
+                <label>Post turi<select id="communityPostType"><option value="resource">Foydali resurs</option><option value="vacancy">Vakansiya</option><option value="challenge">Challenge</option><option value="project">Loyiha uchun jamoa</option></select></label>
+                <label>Sarlavha<input id="communityPostTitle" required minlength="3" placeholder="Masalan: FastAPI bo‘yicha bepul qo‘llanma" /><small class="field-error" data-error-for="communityPostTitle"></small></label>
+                <label>Asosiy matn<textarea id="communityPostBody" required minlength="10" rows="8" placeholder="Post tafsilotlarini yozing..."></textarea><small class="field-error" data-error-for="communityPostBody"></small></label>
+                <div class="form-two"><label>Havola<input id="communityPostLink" type="url" placeholder="https://..." /><small class="field-error" data-error-for="communityPostLink"></small></label><label>Deadline<input id="communityPostDeadline" type="date" /></label></div>
+                <label>Hashtaglar<input id="communityPostTags" placeholder="Python, FastAPI, Backend" /></label>
+                <div class="composer-actions"><button class="secondary-button" type="button" id="saveDraft">Draftni saqlash</button><button class="primary-button" type="submit">Preview yaratish</button></div>
+              </form>
+              <section class="panel telegram-preview-panel"><div class="panel-head"><div><span class="eyebrow">TELEGRAM PREVIEW</span><h3>Tayyor ko‘rinish</h3></div><button class="text-button" id="copyTelegramPost">Nusxalash</button></div><div class="telegram-phone"><div class="telegram-header"><span class="brand-mark mini">AI</span><div><strong>AI Engineering Uzbekistan</strong><small>community</small></div></div><div class="telegram-message" id="telegramPreview"><p class="muted">Shablonni tanlang yoki post ma’lumotlarini kiriting.</p></div></div></section>
+            </div>
+          </div>
+
+          <div class="community-pane" id="community-drafts"><div class="draft-toolbar"><div><h2>Saqlangan draftlar</h2><p class="muted">Tugallanmagan postlarni keyin davom ettiring.</p></div><input id="draftSearch" type="search" placeholder="Draft qidirish..." /></div><div class="draft-grid" id="draftGrid"></div></div>
+
+          <div class="community-pane" id="community-members"><div class="member-toolbar"><div><h2>Community jamoasi</h2><p class="muted">Moderator, mentor va kontent rollarini boshqaring.</p></div><button class="primary-button" id="addMember">+ A’zo qo‘shish</button></div><div class="role-summary" id="roleSummary"></div><div class="member-list" id="memberList"></div></div>
+        </section>
+
+        <section class="view" id="studio">
+          <div class="page-intro"><div><span class="eyebrow">CONTENT STUDIO</span><h1>Post va e’lon yordamchisi</h1><p>Community uchun tartibli, qisqa va foydali matn tayyorlang.</p></div></div>
+          <div class="studio-grid">
+            <form class="panel composer" id="postForm"><label>Kontent turi<select id="postType"><option value="foydali post">Foydali post</option><option value="haftalik challenge">Haftalik challenge</option><option value="vakansiya">Vakansiya e’loni</option><option value="loyiha chaqiruvi">Loyiha chaqiruvi</option></select></label><label>Mavzu<input id="postTopic" placeholder="Masalan: FastAPI’da JWT Authentication" required /></label><label>Asosiy tafsilotlar<textarea id="postDetails" rows="7" placeholder="Kim uchun, nima beradi, muddat yoki havola..."></textarea></label><label>Ohang<select id="postTone"><option value="sodda va do‘stona">Sodda va do‘stona</option><option value="professional">Professional</option><option value="motivatsion">Motivatsion</option></select></label><button class="primary-button" type="submit">Matn tayyorlash</button></form>
+            <section class="panel preview-card"><div class="panel-head"><div><span class="eyebrow">TELEGRAM UCHUN</span><h3>Tayyor matn</h3></div><button class="text-button" id="copyPost">Nusxalash</button></div><div id="postPreview" class="post-preview"><span class="empty-icon">✦</span><p>Mavzu va tafsilotlarni kiriting — tayyor matn shu yerda chiqadi.</p></div></section>
+          </div>
+        </section>
+
+        <section class="view" id="integrations">
+          <div class="page-intro"><div><span class="eyebrow">ECOSYSTEM</span><h1>Integratsiyalar</h1><p>Platformani mavjud xizmatlar bilan bog‘lash uchun tayyor tuzilma.</p></div></div>
+          <div class="integration-grid">
+            <article class="integration-card"><div class="integration-icon">R</div><div><h3>AI Engineer Roadmap</h3><p>Mavjud o‘quv saytidagi bosqich va progressni sinxronlash.</p><span class="status ready">Tayyor tuzilma</span></div><button class="secondary-button">Sozlash</button></article>
+            <article class="integration-card"><div class="integration-icon">GH</div><div><h3>GitHub Organization</h3><p>Repository, issue va project holatlarini ko‘rsatish.</p><span class="status planned">Ulanishi kutilmoqda</span></div><button class="secondary-button">Ulash</button></article>
+            <article class="integration-card"><div class="integration-icon">TG</div><div><h3>Telegram Bot</h3><p>Challenge eslatmalari, vakansiyalar va yangi postlarni yuborish.</p><span class="status planned">Kelajakdagi modul</span></div><button class="secondary-button">Rejani ko‘rish</button></article>
+            <article class="integration-card"><div class="integration-icon">API</div><div><h3>Community API</h3><p>Roadmap, loyiha va vakansiyalar uchun yagona ma’lumot qatlami.</p><span class="status ready">API-ready model</span></div><button class="secondary-button">Hujjatlar</button></article>
+          </div>
+          <div class="tools-grid">
+            <section class="panel"><span class="eyebrow">PWA</span><h3>Qurilmaga o‘rnatish</h3><p class="muted">Saytni ilova kabi oching va internet bo‘lmaganda ham asosiy ma’lumotlardan foydalaning.</p><button class="primary-button" id="installApp" disabled>O‘rnatishga tayyorlanmoqda</button></section>
+            <section class="panel"><span class="eyebrow">MA’LUMOTLAR</span><h3>Backup va tiklash</h3><p class="muted">Progress, challenge va loyihalaringizni JSON faylga saqlang yoki qayta yuklang.</p><div class="hero-actions"><button class="secondary-button" id="exportData">Backup olish</button><button class="secondary-button" id="importData">Backup yuklash</button><input id="importFile" type="file" accept="application/json" hidden /></div></section>
+          </div>
+          <div class="panel architecture"><span class="eyebrow">KENGAYTIRILADIGAN ARXITEKTURA</span><h3>Bitta markaz — ko‘p kanal</h3><div class="arch-flow"><span>Web Platforma</span><i></i><span>Community API</span><i></i><span>GitHub · Telegram · Roadmap</span></div><p>Hozir ma’lumotlar offline ishlashi uchun brauzerda saqlanadi. Keyingi bosqichda shu data model server API va Telegram botga bevosita ulanishi mumkin.</p></div>
+          <section class="panel integration-workspace">
+            <div class="panel-head"><div><span class="eyebrow">DEVELOPER WORKSPACE</span><h3>Integratsiya boshqaruvi</h3></div><span class="status ready">Local-first</span></div>
+            <div class="integration-tabs" role="tablist"><button class="chip active" data-integration-tab="roadmap-import">Roadmap import</button><button class="chip" data-integration-tab="github">GitHub</button><button class="chip" data-integration-tab="telegram-api">Telegram API</button><button class="chip" data-integration-tab="jobs-admin">Vakansiya admin</button><button class="chip" data-integration-tab="database">Database</button><button class="chip" data-integration-tab="profile">Profil</button></div>
+            <div class="integration-pane active" id="integration-roadmap-import"><div class="integration-detail"><div><h3>Mavjud roadmap importi</h3><p class="muted">`engineer/dist/content.md` faylidan yaratilgan tekshirilgan snapshot.</p><div class="metric-row"><article><strong id="importStageCount">–</strong><small>Bosqich</small></article><article><strong id="importTopicCount">–</strong><small>Mavzu</small></article><article><strong id="importProjectCount">–</strong><small>Loyiha</small></article></div></div><div class="integration-actions"><button class="secondary-button" id="previewRoadmapImport">Ko‘rib chiqish</button><button class="primary-button" id="applyRoadmapImport">Roadmapga qo‘shish</button><input id="roadmapImportFile" type="file" accept="application/json" hidden /></div></div><div id="roadmapImportPreview" class="import-preview"></div></div>
+            <div class="integration-pane" id="integration-github"><div class="settings-grid"><form class="settings-form" id="githubForm"><h3>GitHub Organization</h3><label>Organization<input id="githubOrg" value="AI-Engineering-Uzbekistan" required /></label><label>Repository (ixtiyoriy)<input id="githubRepo" placeholder="community-platform" /></label><button class="primary-button" type="submit">Adapter’ni tekshirish</button></form><div><h3>Sinxronlash holati</h3><div id="githubStatus" class="adapter-status"><span class="status planned">Sozlanmagan</span><p class="muted">Public repository va issue ma’lumotlari GitHub REST API adapteri orqali olinadi.</p></div><div class="contract-list"><code>GET /orgs/{org}/repos</code><code>GET /repos/{org}/{repo}/issues</code><code>GET /repos/{org}/{repo}/projects</code></div></div></div></div>
+            <div class="integration-pane" id="integration-telegram-api"><div class="settings-grid"><form class="settings-form" id="telegramApiForm"><h3>Telegram bot contract</h3><label>API base URL<input id="telegramBaseUrl" value="http://localhost:8000/api/v1" required /></label><label>Webhook path<input id="telegramWebhook" value="/telegram/webhook" required /></label><button class="primary-button" type="submit">Konfiguratsiyani saqlash</button></form><div><h3>Endpointlar</h3><div class="contract-list"><code>POST /telegram/webhook</code><code>POST /bot/challenges/send</code><code>POST /bot/vacancies/send</code><code>GET /bot/health</code></div><pre class="payload-preview" id="telegramPayload"></pre></div></div></div>
+            <div class="integration-pane" id="integration-jobs-admin"><div class="settings-grid"><form class="settings-form" id="jobAdminForm"><h3>Vakansiya qo‘shish</h3><label>Kompaniya<input id="adminJobCompany" required /></label><label>Lavozim<input id="adminJobRole" required /></label><div class="form-two"><label>Yo‘nalish<select id="adminJobTrack"><option>AI Engineering</option><option>Backend</option><option>Machine Learning</option><option>DevOps</option></select></label><label>Daraja<select id="adminJobLevel"><option>Intern</option><option>Junior</option><option>Middle</option></select></label></div><label>Stack<input id="adminJobStack" placeholder="Python, FastAPI, PostgreSQL" /></label><button class="primary-button" type="submit">Vakansiyani saqlash</button></form><div><div class="panel-head"><h3>Import / export</h3><div><button class="text-button" id="exportJobs">JSON export</button><button class="text-button" id="importJobs">JSON import</button><input id="jobsImportFile" type="file" accept="application/json" hidden /></div></div><div id="adminJobList" class="admin-job-list"></div></div></div></div>
+            <div class="integration-pane" id="integration-database"><div class="settings-grid"><form class="settings-form" id="databaseForm"><h3>Supabase/PostgreSQL</h3><label>Provider<select id="databaseProvider"><option value="local">Local repository</option><option value="supabase">Supabase</option><option value="postgres">PostgreSQL API</option></select></label><label>Project URL<input id="databaseUrl" type="url" placeholder="https://project.supabase.co" /></label><label>Public anon key<input id="databaseAnonKey" type="password" autocomplete="off" placeholder="Faqat public anon key" /></label><button class="primary-button" type="submit">Konfiguratsiyani tekshirish</button></form><div><h3>Repository pattern</h3><div class="contract-list"><code>repository.get(key, fallback)</code><code>repository.set(key, value)</code><code>repository.remove(key)</code><code>repository.exportAll()</code></div><div id="databaseStatus" class="adapter-status"><span class="status ready">LocalStorageRepository faol</span><p class="muted">Provider almashtirilganda UI kodini o‘zgartirish shart emas.</p></div></div></div></div>
+            <div class="integration-pane" id="integration-profile"><div class="profile-preview"><span class="profile-avatar" id="profileAvatarLarge">F</span><div><h3 id="profileNamePreview">Farhod</h3><p class="muted" id="profileRolePreview">AI Engineer · O‘rganuvchi</p></div><button class="primary-button" id="editProfile">Profilni tahrirlash</button></div><div class="session-info"><h3>Session modeli</h3><div class="contract-list"><code>user.id</code><code>user.name</code><code>user.role</code><code>user.track</code><code>session.updatedAt</code></div></div></div>
+          </section>
+          <section class="panel quality-center"><div class="panel-head"><div><span class="eyebrow">P5 QUALITY GATE</span><h3>Sifat va offline diagnostikasi</h3><p id="qualitySummary" class="muted">Tekshiruv hali ishga tushirilmagan.</p></div><button class="primary-button" id="runQualityChecks">Tekshiruvni boshlash</button></div><ul id="qualityResults" class="quality-list"></ul></section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="projectDialog"><form method="dialog" id="projectForm"><input id="projectEditId" type="hidden" /><div class="dialog-head"><h2 id="projectDialogTitle">Yangi loyiha</h2><button value="cancel" aria-label="Yopish">×</button></div><label>Loyiha nomi<input id="newProjectName" required placeholder="Masalan: Uzbek RAG Assistant" /></label><label>Tavsif<textarea id="newProjectDesc" rows="3" placeholder="Loyiha nimani hal qiladi?"></textarea></label><label>Texnologiyalar<input id="newProjectStack" placeholder="FastAPI, Qdrant, OpenAI" /></label><label>Progress (%)<input id="newProjectProgress" type="number" min="0" max="100" value="15" /></label><label>Holat<select id="newProjectStatus"><option value="idea">G‘oya</option><option value="active">Jarayonda</option><option value="review">Tekshiruvda</option><option value="done">Yakunlangan</option></select></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
+  <dialog id="challengeDialog"><form method="dialog" id="challengeForm"><input id="challengeEditId" type="hidden" /><div class="dialog-head"><h2 id="challengeDialogTitle">Yangi vazifa</h2><button value="cancel" aria-label="Yopish">×</button></div><label>Kun<input id="challengeDay" required placeholder="Dushanba" /></label><label>Vazifa<input id="challengeTitle" required placeholder="FastAPI endpoint yozish" /></label><label>Taxminiy vaqt<input id="challengeTime" required placeholder="60 daqiqa" /></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
+  <dialog id="lessonDialog" class="lesson-dialog"><article id="lessonContent"></article></dialog>
+  <dialog id="confirmDialog"><form method="dialog"><div class="dialog-head"><h2 id="confirmTitle">Tasdiqlang</h2><button value="cancel" aria-label="Yopish">×</button></div><p id="confirmText" class="muted"></p><div class="dialog-actions"><button class="secondary-button" value="cancel">Bekor qilish</button><button class="danger-button" id="confirmAction" value="default">O‘chirish</button></div></form></dialog>
+  <dialog id="reminderDialog"><form method="dialog" id="reminderForm" novalidate><input id="reminderEditId" type="hidden" /><div class="dialog-head"><h2 id="reminderDialogTitle">Yangi eslatma</h2><button type="button" data-close-reminder aria-label="Yopish">×</button></div><label>Nomi<input id="reminderTitle" minlength="3" required placeholder="RAG mini-loyihasini tugatish" /><small class="field-error" data-error-for="reminderTitle"></small></label><label>Deadline<input id="reminderDate" type="date" required /><small class="field-error" data-error-for="reminderDate"></small></label><label>Turi<select id="reminderType"><option value="lesson">Dars</option><option value="challenge">Challenge</option><option value="project">Loyiha</option><option value="job">Vakansiya</option></select></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
+  <dialog id="memberDialog"><form method="dialog" id="memberForm" novalidate><input id="memberEditId" type="hidden" /><div class="dialog-head"><h2 id="memberDialogTitle">A’zo qo‘shish</h2><button type="button" data-close-member aria-label="Yopish">×</button></div><label>Ism<input id="memberName" required minlength="2" placeholder="Ism familiya" /><small class="field-error" data-error-for="memberName"></small></label><label>Telegram username<input id="memberUsername" required pattern="^@[A-Za-z0-9_]{5,}$" placeholder="@username" /><small class="field-error" data-error-for="memberUsername"></small></label><label>Rol<select id="memberRole"><option value="admin">Admin</option><option value="moderator">Moderator</option><option value="mentor">Mentor</option><option value="content">Kontent manager</option><option value="member">A’zo</option></select></label><label>Yo‘nalish<input id="memberTrack" placeholder="Python, Backend, LLM..." /></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
+  <dialog id="profileDialog"><form method="dialog" id="profileForm" novalidate><div class="dialog-head"><h2>Profilni tahrirlash</h2><button type="button" data-close-profile aria-label="Yopish">×</button></div><label>Ism<input id="profileName" required minlength="2" /></label><label>Rol<input id="profileRole" required placeholder="AI Engineer" /></label><label>Yo‘nalish<select id="profileTrack"><option>Backend AI Engineering</option><option>Machine Learning</option><option>LLM Engineering</option><option>DevOps</option></select></label><label>Bio<textarea id="profileBio" rows="3" placeholder="Maqsad va tajribangiz..."></textarea></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/data-repository.js"></script>
+  <script src="/security.js"></script>
+  <script src="/app.js"></script>
+  <script src="/p1.js"></script>
+  <script src="/p2.js"></script>
+  <script src="/p3.js"></script>
+  <script src="/p4-core.js"></script>
+  <script src="/p4-roadmap.js"></script>
+  <script src="/p4-github-telegram.js"></script>
+  <script src="/p4-jobs.js"></script>
+  <script src="/p5.js"></script>
+</body>
+</html>
