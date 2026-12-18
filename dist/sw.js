@@ -1,5 +1,5 @@
-const CACHE='aeu-v8';
-const ASSETS=['/','/index.html','/styles.css','/p1.css','/p2.css','/p3.css','/p4.css','/p5.css','/p6.css','/p7.css','/data-repository.js','/security.js','/app.js','/p1.js','/p2.js','/p3.js','/p4-core.js','/p4-roadmap.js','/p4-github-telegram.js','/p4-jobs.js','/p5.js','/p6.js','/cloud-api.js','/p7.js','/data/roadmap-import.json','/manifest.webmanifest','/icons/icon.svg'];
+const CACHE='aeu-v9';
+const ASSETS=['/','/index.html','/styles.css','/p1.css','/p2.css','/p3.css','/p4.css','/p5.css','/p6.css','/p7.css','/p8.css','/data-repository.js','/security.js','/app.js','/curriculum.js','/p1.js','/p2.js','/p3.js','/p4-core.js','/p4-roadmap.js','/p4-github-telegram.js','/p4-jobs.js','/p5.js','/p6.js','/cloud-api.js','/p7.js','/data/roadmap-import.json','/manifest.webmanifest','/icons/icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;event.respondWith(fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match(event.request).then(response=>response||caches.match('/index.html'))))});

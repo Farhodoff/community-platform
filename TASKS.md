@@ -74,3 +74,18 @@
 - [ ] Supabase loyiha URL va keylarini ulash
 - [ ] Birinchi admin accountni belgilash
 - [ ] Real database bilan end-to-end test
+
+## P8 — Har bir mavzu uchun to‘liq o‘quv dasturi
+
+- [x] 314 ta roadmap mavzusi uchun yagona batafsil dars sxemasi
+- [x] 1-bosqich: Python va Engineering Tools — barcha ichki mavzular
+- [ ] 2-bosqich: Backend Engineering — barcha ichki mavzular
+- [ ] 3-bosqich: Production, DevOps va Cloud — barcha ichki mavzular
+- [ ] 4-bosqich: Machine Learning — barcha ichki mavzular
+- [ ] 5-bosqich: LLM Engineering, AI Agents va MCP — barcha ichki mavzular
+- [ ] 6-bosqich: RAG va Vector Database — barcha ichki mavzular
+- [ ] 7-bosqich: Evals, Security va Observability — barcha ichki mavzular
+- [x] Har bir darsga maqsad, prerequisite, nazariya va ichki bo‘limlar
+- [x] Har bir darsga kod misoli, bosqichma-bosqich amaliyot va mini-loyiha
+- [x] Har bir darsga quiz, readiness checklist va keyingi mavzu tavsiyasi
+- [x] To‘liq curriculum regressiya testi
