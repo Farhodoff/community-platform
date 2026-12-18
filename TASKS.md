@@ -79,7 +79,7 @@
 
 - [x] 314 ta roadmap mavzusi uchun yagona batafsil dars sxemasi
 - [x] 1-bosqich: Python va Engineering Tools — barcha ichki mavzular
-- [ ] 2-bosqich: Backend Engineering — barcha ichki mavzular
+- [x] 2-bosqich: Backend Engineering — barcha ichki mavzular
 - [ ] 3-bosqich: Production, DevOps va Cloud — barcha ichki mavzular
 - [ ] 4-bosqich: Machine Learning — barcha ichki mavzular
 - [ ] 5-bosqich: LLM Engineering, AI Agents va MCP — barcha ichki mavzular
