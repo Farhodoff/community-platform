@@ -1,9 +1,9 @@
 /* P4 GitHub and Telegram adapters. */
 class GitHubAdapter{
-  constructor(org){this.org=org.trim()}
+  constructor(owner){this.owner=owner.trim();this.ownerType='unknown'}
   async request(path){const response=await fetch(`https://api.github.com${path}`,{headers:{Accept:'application/vnd.github+json'}});if(!response.ok)throw new Error(`GitHub API: ${response.status}`);return response.json()}
-  listRepositories(){return this.request(`/orgs/${encodeURIComponent(this.org)}/repos?per_page=100&sort=updated`)}
-  listIssues(repository){return this.request(`/repos/${encodeURIComponent(this.org)}/${encodeURIComponent(repository)}/issues?state=open&per_page=100`)}
+  async listRepositories(){try{const items=await this.request(`/users/${encodeURIComponent(this.owner)}/repos?per_page=100&sort=updated`);this.ownerType='user';return items}catch(error){if(!String(error.message).includes('404'))throw error;const items=await this.request(`/orgs/${encodeURIComponent(this.owner)}/repos?per_page=100&sort=updated`);this.ownerType='organization';return items}}
+  listIssues(repository){return this.request(`/repos/${encodeURIComponent(this.owner)}/${encodeURIComponent(repository)}/issues?state=open&per_page=100`)}
   async syncProjectProgress(repository){const issues=await this.listIssues(repository.name),open=issues.filter(issue=>!issue.pull_request).length;return{id:repository.id,name:repository.name,url:repository.html_url,openIssues:open,updatedAt:repository.updated_at,progress:Math.max(10,Math.min(95,100-open*5))}}
 }
 $('#githubForm').onsubmit=async e=>{
@@ -14,8 +14,8 @@ $('#githubForm').onsubmit=async e=>{
   try{
     const adapter=new GitHubAdapter(org),repositories=await adapter.listRepositories(),selected=specific?repositories.filter(r=>r.name===specific):repositories.slice(0,3),synced=[];
     for(const repository of selected) synced.push(await adapter.syncProjectProgress(repository));
-    repo.set('aeu-github-sync',{org,repositories:synced,syncedAt:new Date().toISOString()});
-    status.innerHTML=`<span class="status ready">Ulandi</span><p>${repositories.length} repository topildi. ${synced.length} tasi progress modeliga sinxronlandi.</p>${synced.map(r=>`<small>${escapeHtml(r.name)} · ${r.openIssues} issue · ${r.progress}%</small>`).join('<br>')}`;
+    repo.set('aeu-github-sync',{owner:org,ownerType:adapter.ownerType,repositories:synced,syncedAt:new Date().toISOString()});
+    status.innerHTML=`<span class="status ready">Ulandi</span><p>${adapter.ownerType==='user'?'User':'Organization'} account: ${repositories.length} repository topildi. ${synced.length} tasi sinxronlandi.</p>${synced.map(r=>`<small><a href="${r.url}" target="_blank" rel="noopener">${escapeHtml(r.name)}</a> · ${r.openIssues} issue · ${r.progress}%</small>`).join('<br>')}`;
     toast('GitHub adapter ishladi');
   }catch(error){status.innerHTML=`<span class="status idea">Ulanmadi</span><p class="muted">${escapeHtml(error.message)}. Organization nomini tekshiring.</p>`}
 };

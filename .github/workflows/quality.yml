@@ -1,0 +1,24 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Repositoryni olish
+        uses: actions/checkout@v4
+      - name: Node.js sozlash
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax, unit va asset testlari
+        run: npm run verify

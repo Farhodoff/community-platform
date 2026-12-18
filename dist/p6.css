@@ -1,0 +1,1 @@
+.docs-dialog{width:min(720px,94vw)}.docs-dialog article{padding:26px}.api-doc-list{display:grid;gap:10px;margin-top:20px}.api-doc-list section{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.api-doc-list code{color:var(--green);font-weight:800}.api-doc-list p{margin:5px 0 0;color:var(--muted)}.adapter-status a{color:var(--green)}

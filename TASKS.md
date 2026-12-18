@@ -49,3 +49,13 @@
 - [x] Performance va asset audit
 - [x] XSS va foydalanuvchi kiritadigan matnlarni sanitizatsiya qilish
 - [x] Yakuniy regressiya testi va release checklist
+
+## P6 — Real integratsiya va avtomatlashtirish
+
+- [x] Integratsiya kartalaridagi barcha tugmalarni ishlatish
+- [x] GitHub user va Organization accountlarini avtomatik aniqlash
+- [x] Community API contract hujjat oynasi
+- [x] GitHub Actions orqali avtomatik test workflow
+- [ ] Telegram bot backendini real endpointga ulash
+- [ ] Supabase authentication va cloud sync
+- [ ] Vakansiyalarni tashqi manbadan yangilash adapteri
