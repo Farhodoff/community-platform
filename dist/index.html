@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="/p6.css" />
   <link rel="stylesheet" href="/p7.css" />
   <link rel="stylesheet" href="/p8.css" />
+  <link rel="stylesheet" href="/p9.css" />
   <title>AI Engineering Uzbekistan</title>
 </head>
 <body>
@@ -30,6 +31,7 @@
       <nav id="mainNav" aria-label="Asosiy menyu">
         <button class="nav-item active" data-view="dashboard"><span>⌂</span> Boshqaruv paneli</button>
         <button class="nav-item" data-view="roadmap"><span>◫</span> O‘quv yo‘li</button>
+        <button class="nav-item" data-view="learning"><span>◉</span> Mening o‘qishim</button>
         <button class="nav-item" data-view="challenges"><span>✓</span> Haftalik challenge</button>
         <button class="nav-item" data-view="projects"><span>◇</span> Jamoaviy loyihalar</button>
         <button class="nav-item" data-view="jobs"><span>▣</span> Vakansiyalar</button>
@@ -100,6 +102,14 @@
           <div class="page-intro"><div><span class="eyebrow">BOSQICHMA-BOSQICH</span><h1>AI Engineer Roadmap</h1><p>Har bir mavzuni yakunlang. Natijangiz avtomatik saqlanadi.</p></div><div class="ring" id="roadmapRing"><span>0%</span></div></div>
           <div class="filter-row" id="roadmapFilters"><button class="chip active" data-filter="all">Barchasi</button><button class="chip" data-filter="current">Davom etmoqda</button><button class="chip" data-filter="done">Yakunlangan</button></div>
           <div class="roadmap-layout"><div class="stage-list" id="stageList"></div><aside class="topic-panel" id="topicPanel"></aside></div>
+        </section>
+
+        <section class="view" id="learning">
+          <div class="page-intro"><div><span class="eyebrow">SHAXSIY O‘QUV KUNDALIGI</span><h1>Mening o‘qishim</h1><p>Roadmapdan tashqarida o‘rganganlaringizni ham yozing, faollik va natijangizni bir joyda kuzating.</p></div><button class="primary-button" id="addLearningEntry">+ O‘rganganimni qo‘shish</button></div>
+          <div class="learning-privacy"><span>🔒</span><div><strong>Natijalaringiz hozircha faqat sizga ko‘rinadi</strong><p>Reyting ballari hisoblanadi, ammo umumiy leaderboard keyingi versiyagacha yopiq.</p></div><button class="secondary-button" id="learningAccountButton">Account yaratish / kirish</button></div>
+          <div class="learning-stats"><article><span>O‘rganilgan mavzular</span><strong id="learningEntryCount">0</strong><small>Shaxsiy kundalik yozuvlari</small></article><article><span>Ajratilgan vaqt</span><strong id="learningMinutes">0 daq</strong><small>Jami o‘qish va amaliyot</small></article><article><span>Faollik</span><strong id="learningActiveDays">0 kun</strong><small>Oxirgi 30 kun ichida</small></article><article class="locked-score"><span>Shaxsiy rating</span><strong id="learningScore">0 ball</strong><small>Faqat o‘zingiz ko‘rasiz</small></article></div>
+          <div class="learning-layout"><section class="panel"><div class="panel-head"><div><span class="eyebrow">FAOLLIK</span><h3>Oxirgi 30 kun</h3></div><span id="learningSyncState" class="status ready">Lokal saqlanmoqda</span></div><div id="learningHeatmap" class="learning-heatmap"></div></section><section class="panel"><div class="panel-head"><div><span class="eyebrow">YO‘NALISHLAR</span><h3>O‘rganish taqsimoti</h3></div></div><div id="learningCategorySummary" class="learning-category-summary"></div></section></div>
+          <section class="panel learning-journal"><div class="panel-head"><div><span class="eyebrow">KUNDALIK</span><h3>O‘rganganlarim</h3></div><div class="learning-filters"><input id="learningSearch" type="search" placeholder="Mavzu yoki izoh qidiring..." /><select id="learningCategoryFilter"><option value="all">Barcha yo‘nalishlar</option><option>Python</option><option>Backend Engineering</option><option>Machine Learning</option><option>LLM Engineering</option><option>RAG</option><option>AI Agents va MCP</option><option>DevOps va Cloud</option><option>Boshqa</option></select></div></div><div id="learningEntryList" class="learning-entry-list"></div></section>
         </section>
 
         <section class="view" id="challenges">
@@ -194,6 +204,7 @@
   <dialog id="profileDialog"><form method="dialog" id="profileForm" novalidate><div class="dialog-head"><h2>Profilni tahrirlash</h2><button type="button" data-close-profile aria-label="Yopish">×</button></div><label>Ism<input id="profileName" required minlength="2" /></label><label>Rol<input id="profileRole" required placeholder="AI Engineer" /></label><label>Yo‘nalish<select id="profileTrack"><option>Backend AI Engineering</option><option>Machine Learning</option><option>LLM Engineering</option><option>DevOps</option></select></label><label>Bio<textarea id="profileBio" rows="3" placeholder="Maqsad va tajribangiz..."></textarea></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
   <dialog id="apiDocsDialog" class="docs-dialog"><article><div class="dialog-head"><div><span class="eyebrow">COMMUNITY API</span><h2>Integratsiya contractlari</h2></div><button type="button" data-close-api-docs aria-label="Yopish">×</button></div><p class="muted">Kelajakdagi backend shu endpointlar orqali web platforma va Telegram botni bog‘laydi.</p><div class="api-doc-list"><section><code>GET /api/v1/roadmap</code><p>Bosqichlar va mavzular ro‘yxati</p></section><section><code>PUT /api/v1/progress/{topicId}</code><p>Foydalanuvchi progressini yangilash</p></section><section><code>GET /api/v1/vacancies</code><p>Filterlangan vakansiyalar</p></section><section><code>POST /api/v1/telegram/webhook</code><p>Telegram bot update qabul qilish</p></section></div></article></dialog>
   <dialog id="cloudAuthDialog"><form method="dialog" id="cloudAuthForm"><div class="dialog-head"><h2>Supabase account</h2><button value="cancel" aria-label="Yopish">×</button></div><label>Ism <small class="muted">Faqat ro‘yxatdan o‘tishda</small><input id="cloudAuthName" autocomplete="name" /></label><label>Email<input id="cloudAuthEmail" type="email" autocomplete="email" required /></label><label>Parol<input id="cloudAuthPassword" type="password" autocomplete="current-password" minlength="6" required /></label><div class="dialog-actions"><button class="secondary-button" type="button" id="cloudSignup">Ro‘yxatdan o‘tish</button><button class="primary-button" type="submit">Kirish</button></div></form></dialog>
+  <dialog id="learningEntryDialog"><form method="dialog" id="learningEntryForm" novalidate><input id="learningEntryId" type="hidden" /><div class="dialog-head"><h2 id="learningEntryDialogTitle">O‘rganganimni qo‘shish</h2><button value="cancel" aria-label="Yopish">×</button></div><label>Mavzu<input id="learningTitle" required minlength="3" maxlength="160" placeholder="Masalan: FastAPI dependency injection" /><small class="field-error" data-error-for="learningTitle"></small></label><div class="form-two"><label>Yo‘nalish<select id="learningCategory"><option>Python</option><option>Backend Engineering</option><option>Machine Learning</option><option>LLM Engineering</option><option>RAG</option><option>AI Agents va MCP</option><option>DevOps va Cloud</option><option>Boshqa</option></select></label><label>Sana<input id="learningDate" type="date" required /></label></div><div class="form-two"><label>Ajratilgan vaqt (daqiqa)<input id="learningDuration" type="number" min="1" max="1440" value="60" required /></label><label>Holat<select id="learningStatus"><option value="learned">O‘rgandim</option><option value="practiced">Amalda sinadim</option><option value="mastered">Mustahkamladim</option></select></label></div><label>Nimalarni o‘rgandingiz?<textarea id="learningNotes" rows="4" maxlength="3000" required minlength="5" placeholder="Asosiy tushunchalar, xatolar va xulosalar..."></textarea><small class="field-error" data-error-for="learningNotes"></small></label><label>Natija yoki havola<input id="learningOutcome" maxlength="500" placeholder="GitHub commit, loyiha yoki erishilgan natija" /></label><button class="primary-button" value="default">Saqlash</button></form></dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="/data-repository.js"></script>
   <script src="/security.js"></script>
@@ -216,5 +227,6 @@
   <script src="/p6.js"></script>
   <script src="/cloud-api.js"></script>
   <script src="/p7.js"></script>
+  <script src="/p9.js?v=280"></script>
 </body>
 </html>

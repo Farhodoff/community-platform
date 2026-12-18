@@ -89,3 +89,12 @@
 - [x] Har bir darsga kod misoli, bosqichma-bosqich amaliyot va mini-loyiha
 - [x] Har bir darsga quiz, readiness checklist va keyingi mavzu tavsiyasi
 - [x] To‘liq curriculum regressiya testi
+
+## P9 — Shaxsiy account va o‘quv kundaligi
+
+- [x] Foydalanuvchi account yaratish va login oqimini shaxsiy bo‘limga ulash
+- [x] Roadmapdan tashqari o‘rganilgan mavzularni qo‘shish, tahrirlash va o‘chirish
+- [x] O‘qish vaqti, holati, izohi va natijasini saqlash
+- [x] Shaxsiy faollik, yo‘nalishlar va 30 kunlik kalendar
+- [x] Private rating ballini hisoblash; umumiy leaderboardni yopiq saqlash
+- [x] Supabase jadvali, API endpointlari va faqat egasiga ko‘rinadigan RLS policy

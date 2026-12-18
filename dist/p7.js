@@ -1,7 +1,7 @@
 /* P7: Supabase authentication and cloud administration. */
 const cloud=window.AEUCloud;let cloudUser=null;
 function cloudTitle(item){return escapeHtml(item.title||item.role||item.name||item.company||'Nomsiz yozuv')}
-function setCloudSession(user=null){cloudUser=user;const profile=user?.profile;$('#cloudSessionState').textContent=profile?`${profile.name||user.user.email} · ${profile.role}`:'Admin account ulanmagan';$('#cloudLogin').hidden=!!profile;$('#cloudLogout').hidden=!profile;$('#syncLocalCloud').disabled=!['admin','editor'].includes(profile?.role)}
+function setCloudSession(user=null){cloudUser=user;const profile=user?.profile;$('#cloudSessionState').textContent=profile?`${profile.name||user.user.email} · ${profile.role}`:'Admin account ulanmagan';$('#cloudLogin').hidden=!!profile;$('#cloudLogout').hidden=!profile;$('#syncLocalCloud').disabled=!['admin','editor'].includes(profile?.role);window.dispatchEvent(new CustomEvent('aeu:cloud-session',{detail:user}))}
 async function initializeCloud(){try{const health=await cloud.health();if(!health.supabase){$('#cloudSessionState').textContent='Supabase link va key kutilmoqda. Local API tayyor.';return}if(cloud.token){const me=await cloud.me();setCloudSession(me);await refreshCloudAdmin()}}catch(error){$('#cloudSessionState').textContent=error.message}}
 $('#cloudLogin').onclick=()=>$('#cloudAuthDialog').showModal();
 $('#cloudLogout').onclick=()=>{cloud.logout();setCloudSession();$('#cloudAdminList').innerHTML='<div class="empty-state">Admin sifatida kiring.</div>';toast('Cloud session yakunlandi')};
