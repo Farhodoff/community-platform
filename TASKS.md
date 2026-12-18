@@ -83,7 +83,7 @@
 - [x] 3-bosqich: Production, DevOps va Cloud — barcha ichki mavzular
 - [x] 4-bosqich: Machine Learning — barcha ichki mavzular
 - [x] 5-bosqich: LLM Engineering, AI Agents va MCP — barcha ichki mavzular
-- [ ] 6-bosqich: RAG va Vector Database — barcha ichki mavzular
+- [x] 6-bosqich: RAG va Vector Database — barcha ichki mavzular
 - [ ] 7-bosqich: Evals, Security va Observability — barcha ichki mavzular
 - [x] Har bir darsga maqsad, prerequisite, nazariya va ichki bo‘limlar
 - [x] Har bir darsga kod misoli, bosqichma-bosqich amaliyot va mini-loyiha
