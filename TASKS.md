@@ -59,3 +59,18 @@
 - [ ] Telegram bot backendini real endpointga ulash
 - [ ] Supabase authentication va cloud sync
 - [ ] Vakansiyalarni tashqi manbadan yangilash adapteri
+
+## P7 — Supabase backend va admin panel
+
+- [x] Supabase PostgreSQL schema va RLS policylar
+- [x] Supabase Auth: signup, login, session va profil
+- [x] Admin/editor role tekshiruvi
+- [x] Postlar uchun draft, publish, archive va CRUD API
+- [x] Vakansiya, challenge, loyiha va a’zolar CRUD API
+- [x] Foydalanuvchi roadmap progress cloud sync API
+- [x] Frontend Cloud admin panel
+- [x] Local ma’lumotlarni Supabase’ga sync qilish oqimi
+- [x] `.env` va maxfiy keylarni Git’dan himoyalash
+- [ ] Supabase loyiha URL va keylarini ulash
+- [ ] Birinchi admin accountni belgilash
+- [ ] Real database bilan end-to-end test

@@ -14,8 +14,37 @@ Brauzerda `http://localhost:4173` manzilini oching.
 ## Tekshirish
 
 ```bash
-npm run check
+npm run verify
 ```
+
+## Supabase backend
+
+Backend tashqi kutubxonasiz Node.js orqali ishlaydi. Supabase ulanmaguncha sayt local-first rejimda ishlashda davom etadi.
+
+1. Supabase Dashboard → SQL Editor ichida [`supabase/schema.sql`](./supabase/schema.sql) faylini bajaring.
+2. `.env.example` faylidan `.env` yarating.
+3. `SUPABASE_URL`, `SUPABASE_ANON_KEY` va serverda saqlanadigan `SUPABASE_SERVICE_ROLE_KEY` qiymatlarini kiriting.
+4. Saytda account yarating.
+5. SQL Editor orqali birinchi accountga admin roli bering:
+
+```sql
+update public.profiles
+set role = 'admin'
+where id = (select id from auth.users where email = 'EMAILINGIZ');
+```
+
+Keyin `npm run dev` ni qayta ishga tushiring. `Integratsiyalar → Cloud admin` orqali post, vakansiya, challenge, loyiha va community a’zolarini boshqarish mumkin.
+
+Muhim: `SUPABASE_SERVICE_ROLE_KEY` faqat `.env` va serverda saqlanadi. Uni frontend kodi yoki GitHub repository’ga joylamang.
+
+Backend endpointlari:
+
+- `GET /api/v1/health`
+- `POST /api/v1/auth/signup`, `POST /api/v1/auth/login`
+- `GET/PATCH /api/v1/profile`
+- `GET/PUT /api/v1/progress`
+- `GET/POST/PATCH/DELETE /api/v1/posts`
+- Xuddi shu CRUD oqimi: `vacancies`, `challenges`, `projects`, `members`
 
 Progress, challenge va loyiha holatlari brauzerning `localStorage` xotirasida saqlanadi. Integratsiyalar bo‘limidan JSON backup olish va qayta tiklash mumkin.
 
