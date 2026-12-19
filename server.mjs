@@ -4,6 +4,7 @@ import {extname,join,normalize} from 'node:path';
 import {loadEnv} from './api/env.mjs';
 import {createApiRouter} from './api/router.mjs';
 loadEnv();
+loadEnv('.env.local');
 const root=join(process.cwd(),'dist');
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml'};
 const api=createApiRouter();

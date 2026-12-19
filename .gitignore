@@ -1,5 +1,8 @@
 .env
 .env.*
+/supabase/.temp/
 !.env.example
 node_modules/
 .DS_Store
+test-results/
+playwright-report/

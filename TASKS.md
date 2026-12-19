@@ -1,5 +1,56 @@
 # AI Engineering Uzbekistan — ishlar holati
 
+## Production readiness audit (2026-12-19)
+
+The checklist below is the active status for the requested production audit. Historical
+checkmarks elsewhere in this file describe prior local implementation only; they do not
+assert that the live Supabase project or production deployment was verified. Details and
+evidence are tracked in [AUDIT.md](./AUDIT.md).
+
+| Workstream | Status |
+|---|---|
+| P0 — Full codebase audit and critical fixes | IN PROGRESS |
+| P1 — UI interaction and modal audit | IN PROGRESS |
+| P2 — Supabase integration and database audit | IN PROGRESS |
+| P3 — Authentication | IN PROGRESS |
+| P4 — Profile and account settings | IN PROGRESS |
+| P5 — Learning and progress | IN PROGRESS |
+| P6 — Dashboard and activity | PENDING |
+| P7 — Weekly challenges and projects | PENDING |
+| P8 — Community posts and vacancies | PENDING |
+| P9 — Admin panel | PENDING |
+| P10 — UI/UX and accessibility | PENDING |
+| P11 — PWA and service worker | IN PROGRESS |
+| P12 — Security | IN PROGRESS |
+| P13 — Automated and browser testing | IN PROGRESS |
+| P14 — Vercel and production verification | IN PROGRESS |
+| P15 — GitHub and documentation | IN PROGRESS |
+
+### Confirmed security and reliability fixes
+
+| Item | Status |
+|---|---|
+| Accept existing `.env.local` Supabase publishable variable names in the Node API | COMPLETED |
+| Report Supabase Auth reachability separately from database schema readiness | COMPLETED — local health now reports Supabase/Auth/schema ready |
+| Protect profile roles with `user_roles` grants, owner RLS, and server-side checks | COMPLETED — live catalog verification passed |
+| Reconcile live profile, progress, and content schema without data loss | COMPLETED — additive migration applied and verification queries passed |
+| Stop caching private API GET responses and clear older private cache on worker activation/logout | COMPLETED — unit and browser E2E verified |
+| Add unified modal close, focus, scroll, keyboard, overlay, and unsaved-change behavior | COMPLETED — browser E2E verified |
+
+## Production blocker follow-up (2026-12-19)
+
+| Task | Status | Evidence / limitation |
+|---|---|---|
+| Vercel Production Supabase variables | COMPLETED | `SUPABASE_URL` and `SUPABASE_ANON_KEY` are configured as hidden Production values; values were not printed. |
+| Live Supabase API schema reconciliation | COMPLETED | Additive migration `20261219173900_reconcile_live_api_schema.sql` applied and recorded without re-execution; all checks in `20261219_verify_live_api_reconciliation.sql` returned true. |
+| Local Supabase health | COMPLETED | `/api/v1/health`: `supabase:true`, `supabaseConnected:true`, `databaseReady:true`. |
+| Local browser E2E | COMPLETED | 8 Playwright tests passed; the dedicated-account session test is skipped until credentials are configured. Coverage includes modal X/Escape/overlay, auth validation/error paths, guest profile/progress persistence, search/filter, mobile navigation, service-worker private-cache cleanup, console/network checks. |
+| Real authenticated account journey | BLOCKED | Requires a dedicated non-production QA account configured only in ignored `.env.e2e`; no password was entered into source or GitHub. |
+| Vercel deployment and production health/browser smoke | BLOCKED | Current deployment reports `supabase:false`; production deploy and smoke must wait for successful authenticated QA. |
+| Public unpublished content access | COMPLETED locally | Public detail queries now enforce publication filters; regression test covers posts, vacancies, challenges, and projects. Production deploy pending. |
+| Final verification | COMPLETED | `npm run verify`: 55 tests; `npm run test:e2e`: 8 passed / 1 skipped; `npm audit`: 0 vulnerabilities; secret ignore and `git diff --check` passed. |
+| Commit and push | IN PROGRESS | Final changes are ready for a non-production fix branch; production/main release remains gated on authenticated QA. |
+
 ## P1 — Asosiy funksiyalar
 
 - [x] Har bir roadmap mavzusi uchun to‘liq dars sahifasi
@@ -71,9 +122,9 @@
 - [x] Frontend Cloud admin panel
 - [x] Local ma’lumotlarni Supabase’ga sync qilish oqimi
 - [x] `.env` va maxfiy keylarni Git’dan himoyalash
-- [ ] Supabase loyiha URL va keylarini ulash
+- [x] Supabase Production environment variable nomlarini sozlash (hidden values; production deploy hali tekshirilmagan)
 - [ ] Birinchi admin accountni belgilash
-- [ ] Real database bilan end-to-end test
+- [ ] Dedicated QA account bilan real authentication va database end-to-end test
 
 ## P8 — Har bir mavzu uchun to‘liq o‘quv dasturi
 
