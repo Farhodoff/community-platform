@@ -17,6 +17,8 @@ Updated: 2026-12-19
 | `.env.local` | IGNORED and not tracked by Git |
 | `.env.e2e` | IGNORED and not tracked by Git |
 | Public content detail visibility regression | PASS — publication filters are enforced for ID-based reads of posts, vacancies, challenges, and projects |
+| Local fix branch commit | PASS — `c19e4d1` on `fix/production-blockers` |
+| GitHub push | BLOCKED — HTTP 403, account `farhod-io` lacks write permission to the repository |
 
 Playwright covered modal X/Escape/overlay behavior, login validation and safe error handling, signup error handling, guest profile persistence, roadmap checkbox persistence, search/filter, mobile navigation, private Service Worker cache cleanup, browser console errors, and same-origin failed requests. The real-session test reads credentials only from ignored `.env.e2e`; it was skipped because no dedicated QA account was configured. The form error tests deliberately intercept failure responses and do not claim a successful real Supabase login.
 

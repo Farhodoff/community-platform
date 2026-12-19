@@ -15,7 +15,8 @@ Local checks: 2026-12-19. Bu checklist production release approval emas.
 - [x] Vercel Production Supabase environment variable names set; values hidden
 - [ ] Production `/api/v1/health` — current deploy `supabase:false`; deploydan keyin `supabaseConnected:true`, `databaseReady:true` bo‘lishi shart
 - [ ] Manual email-confirmation va password-reset flow
-- [ ] Feature branch commit/push
+- [x] Local feature branch commit `c19e4d1`
+- [ ] GitHub feature branch push — BLOCKED: GitHub returned HTTP 403 for `farhod-io`
 - [ ] Main branch production release — real authenticated QA PASS bo‘lmaguncha bloklangan
 
 Release gate: real authenticated QA va production health/browser smoke PASS bo‘lmaguncha production deployment qilinmaydi.

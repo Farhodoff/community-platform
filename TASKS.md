@@ -49,7 +49,7 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | Vercel deployment and production health/browser smoke | BLOCKED | Current deployment reports `supabase:false`; production deploy and smoke must wait for successful authenticated QA. |
 | Public unpublished content access | COMPLETED locally | Public detail queries now enforce publication filters; regression test covers posts, vacancies, challenges, and projects. Production deploy pending. |
 | Final verification | COMPLETED | `npm run verify`: 55 tests; `npm run test:e2e`: 8 passed / 1 skipped; `npm audit`: 0 vulnerabilities; secret ignore and `git diff --check` passed. |
-| Commit and push | IN PROGRESS | Final changes are ready for a non-production fix branch; production/main release remains gated on authenticated QA. |
+| Commit and push | BLOCKED | Commit `c19e4d1` exists on local `fix/production-blockers`; GitHub rejected push with HTTP 403 for `farhod-io` (no repository write permission). Production/main release remains gated on authenticated QA. |
 
 ## P1 — Asosiy funksiyalar
 
