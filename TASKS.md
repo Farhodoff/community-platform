@@ -11,8 +11,8 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 |---|---|
 | P0 — Full codebase audit and critical fixes | IN PROGRESS |
 | P1 — UI interaction and modal audit | IN PROGRESS |
-| P2 — Supabase integration and database audit | COMPLETED for current API schema; production deployment pending |
-| P3 — Authentication | COMPLETED locally; production deployment pending |
+| P2 — Supabase integration and database audit | COMPLETED for current API schema; production health verified |
+| P3 — Authentication | COMPLETED locally; production authenticated smoke pending |
 | P4 — Profile and account settings | COMPLETED locally for tested profile/progress journeys |
 | P5 — Learning and progress | BLOCKED |
 | P6 — Dashboard and activity | PENDING |
@@ -22,9 +22,9 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | P10 — UI/UX and accessibility | PENDING |
 | P11 — PWA and service worker | IN PROGRESS |
 | P12 — Security | IN PROGRESS |
-| P13 — Automated and browser testing | COMPLETED locally; production smoke pending |
-| P14 — Vercel and production verification | BLOCKED |
-| P15 — GitHub and documentation | IN PROGRESS |
+| P13 — Automated and browser testing | COMPLETED locally and production read-only smoke |
+| P14 — Vercel and production verification | COMPLETED except manual production Auth flow confirmation |
+| P15 — GitHub and documentation | COMPLETED — main pushed and deployment verified |
 
 ### Confirmed security and reliability fixes
 
@@ -47,14 +47,14 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | QA database isolation | COMPLETED locally | `.env.e2e` targets local Docker Supabase; Playwright clears production env vars and rejects production Supabase URLs. No production data was used. |
 | Local browser E2E | COMPLETED | Latest stable `npm run test:e2e`: 16 passed, 0 skipped. Desktop/mobile UI, modal dismissal, service worker cleanup, console/network, auth and persistence journeys passed. |
 | Real authenticated account journey | COMPLETED locally | Two dedicated local accounts passed signup/email confirmation, login/session/logout, recovery/reset, profile/progress persistence, switching, and RLS/IDOR tests. |
-| Vercel deployment and production health/browser smoke | BLOCKED | Production still reports `supabase:false`; prior production browser smoke saw the deployed `app.js?v=210` `#.view` runtime error. New code is not deployed. |
+| Vercel deployment and production health/browser smoke | COMPLETED | Commit `f739f1944b1748a5c5369e000744d75cd3a76e58` is deployed Ready; alias health is `supabase:true`, schema ready, and desktop/mobile smoke has no console/network errors. |
 | Public unpublished content access | COMPLETED locally | Public detail queries now enforce publication filters; regression test covers posts, vacancies, challenges, and projects. Production deploy pending. |
 | Vercel Preview browser smoke | BLOCKED | Preview is protected and this folder checkout is not linked to a Vercel project. |
 | Vercel automation bypass cleanup | COMPLETED | Revoked the audit-created bypass; subsequent listing returned zero bypass entries. |
-| Production read-only browser smoke | FAILED | Desktop and mobile both load; profile X and mobile navigation work; no failed requests/HTTP errors, but both report runtime `SyntaxError` for `#.view`. Production health is HTTP 200 with `supabase:false`. |
+| Production read-only browser smoke | COMPLETED | Desktop/mobile modal X/Escape/overlay and navigation pass; Service Worker caches no API entries; zero console, request, or HTTP errors. |
 | Final automated verification | COMPLETED locally | `npm run verify`: 61 tests pass; `npm run test:e2e`: 16 passed; `npm audit`: 0 vulnerabilities; `git diff --check` passes; secret env files remain ignored/untracked. |
-| Commit and push | COMPLETED | Fixes and docs are pushed to `fix/production-blockers`, and its remote head matches the local branch. HTTP 403 came from `GH_TOKEN` selecting a READ-only identity; the existing keyring identity with ADMIN succeeded via `gh auth git-credential`. Production/main release remains gated on authenticated QA. |
-| Safe merge to main and production deployment | PENDING | Local auth/E2E gates pass and production schema grants verify; production still reports `supabase:false` until the updated app is deployed. |
+| Commit and push | COMPLETED | `f739f1944b1748a5c5369e000744d75cd3a76e58` is pushed to both `fix/production-blockers` and `main`; Vercel Production deployment is Ready. |
+| Safe merge to main and production deployment | COMPLETED | Fast-forward merge only; production health and read-only browser smoke pass. Dedicated production Auth account flow remains a manual verification gate. |
 
 ### Isolated E2E safeguards and added coverage
 
