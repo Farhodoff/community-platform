@@ -51,7 +51,7 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | Vercel Preview browser smoke | BLOCKED | Preview deployment is Ready but protected; Preview has no Supabase environment variables, and its health reports `supabase:false`. |
 | Vercel automation bypass cleanup | BLOCKED | `vercel curl` created a persistent automation bypass secret. Revoke it under Project Settings → Deployment Protection → Protection Bypass for Automation. |
 | Final verification | COMPLETED | `npm run verify`: 55 tests; `npm run test:e2e`: 8 passed / 1 skipped; `npm audit`: 0 vulnerabilities; secret ignore and `git diff --check` passed. |
-| Commit and push | COMPLETED | Commits `c19e4d1`, `2b05e91`, and `f5beb80` are pushed to `fix/production-blockers`. HTTP 403 was caused by the `GH_TOKEN` identity `farhod-io` having READ permission; existing keyring identity `Farhodoff` has ADMIN. Git push succeeded after selecting that identity and explicitly using `gh auth git-credential`. Production/main release remains gated on authenticated QA. |
+| Commit and push | COMPLETED | Fixes and docs, through branch tip `fe85782`, are pushed to `fix/production-blockers`. HTTP 403 came from `GH_TOKEN` selecting `farhod-io` (READ); the existing `Farhodoff` keyring identity has ADMIN. Push succeeded after selecting that identity and explicitly using `gh auth git-credential`. Production/main release remains gated on authenticated QA. |
 
 ## P1 — Asosiy funksiyalar
 
