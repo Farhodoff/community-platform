@@ -16,15 +16,16 @@ working record; statuses reflect evidence available so far, not production readi
 | AEU-006 | Medium | The Service Worker cached every successful GET response, including private `/api/` responses, then returned them offline. Cache version `aeu-v17` now excludes all API requests, removes old app caches, and clears cached API entries on activation/logout. | COMPLETED; unit and browser E2E verified |
 | AEU-007 | Medium | Modal lifecycle behavior was split across native `method="dialog"` submission, per-feature close handlers, and form listeners. The `dialog-manager.js` controller centralizes opening, closing, focus/scroll handling, keyboard dismissal, overlay dismissal, and unsaved-change confirmation. | COMPLETED; browser E2E verified |
 | AEU-008 | High | Live catalogs confirmed `profiles.full_name`, `user_progress.lesson_id/status`, and content field names differ from the API contract; required tables were absent. Added a data-preserving compatibility migration, mapped the API to live names, and added readiness checks. | COMPLETED — live migration applied and all verification flags passed |
-| AEU-009 | Medium | On a fresh page with no URL hash, startup queried the invalid selector `#.view`; the uncaught selector error stopped initialization before Service Worker registration. Guarded the lookup when the hash is empty. | COMPLETED — browser console and Service Worker E2E passed |
+| AEU-009 | Medium | Startup built a CSS selector directly from `location.hash`; empty hashes and Supabase recovery-token fragments could throw `SyntaxError` and stop initialization before Service Worker registration. Route lookup now uses `getElementById` and checks the `.view` class. | COMPLETED locally — empty-hash and recovery-fragment browser tests pass; production still serves old code |
 | AEU-010 | Medium | Public content detail requests filtered only by ID, bypassing the publication filter used by collection reads. Public detail queries now retain the `is_published`/`is_active` filter; a regression test covers posts, vacancies, challenges, and projects. | COMPLETED locally; production deployment pending |
 | AEU-011 | Medium | Authenticated Vercel CLI health check created a persistent automation deployment-protection bypass secret for the project. It is not stored in the repository. | BLOCKED — revoke the generated secret in Project Settings → Deployment Protection → Protection Bypass for Automation |
+| AEU-012 | High | Playwright loaded `.env.local` into its local web server, allowing tests to target the production Supabase project. E2E startup now clears normal Supabase variables, requires a distinct HTTPS test project for authenticated tests, rejects service-role keys, and only allows localhost base URLs. | COMPLETED locally — production host and service-role rejection checks pass |
 
 ## Final release gate (2026-12-19)
 
-- Current `.env.e2e` is absent. `.env.local` targets the production Supabase project, so authenticated test execution is unsafe and was not attempted.
-- Latest automated verification: 55 unit/regression tests pass; local Playwright has 8 passing UI/local-storage tests and 1 skipped real-account test; `npm audit` reports 0 vulnerabilities.
-- Signup/login/logout/session, password reset, authenticated profile/progress persistence, account switching, and two-user RLS/IDOR tests are not verified. Password reset UI/API is not present.
+- Current `.env.e2e` is absent. `.env.local` targets production, but Playwright now clears normal Supabase variables from its local server and requires a distinct HTTPS project for authenticated tests.
+- Latest automated verification: `npm run verify` passes 59 tests; local Playwright has 9 passing UI/local-state tests and 4 skipped account-backed tests; `npm audit` reports 0 vulnerabilities.
+- Signup/login/logout/session, real recovery email/token completion, authenticated profile/progress persistence, account switching, and two-user RLS/IDOR remain unverified. Recovery UI/API exists, but live email/token completion is blocked.
 - Production health returns HTTP 200 but `supabase:false`. Production browser smoke found the old `app.js?v=210` `#.view` selector runtime error in desktop and mobile contexts.
 - Project protection settings still show one automation bypass secret. Preview has no Supabase configuration and remains protected.
 - Fix branch is pushed and is a fast-forward from `main`, but no merge or production deployment was performed because release gates are not satisfied.
@@ -42,17 +43,21 @@ working record; statuses reflect evidence available so far, not production readi
 
 ## Validation record
 
-- Baseline `npm run verify`: PASS (25 tests; syntax, smoke test, and asset audit passed).
-- Latest `npm run verify`: PASS (54 tests; syntax check, smoke test, and asset audit passed).
+- Latest `npm run verify`: PASS (59 tests; syntax, smoke test, and asset audit passed).
+- Latest `npm run test:e2e`: PARTIAL (9 Playwright browser tests passed; 4 real-account tests skipped for absent isolated QA config).
 - Latest `npm audit`: PASS (0 dependency vulnerabilities).
-- Latest `npm run test:e2e`: PASS (8 Playwright browser tests; local Supabase health was true).
-- `git diff --check`: PASS.
-- Live integration and deployment: NOT RUN.
+- E2E safety guards: PASS (production Supabase URL and service-role key rejected).
+- Production read-only smoke: FAIL (HTTP 200 and no failed network requests; runtime `#.view` error in both viewports; profile X and mobile navigation responded).
+- Production `/api/v1/health`: FAIL (`supabase:false`).
+- Vercel automation bypass: BLOCKED (one remains active).
+- Live authenticated integration and production deployment: NOT VERIFIED.
 
 ## Current blockers / required manual actions
 
-1. Deploy the tested commit so the existing Production Supabase variables become active, then verify production `/api/v1/health` and run a production browser smoke test.
-2. Provide a dedicated QA account through a secure local-only method before running real authenticated profile/progress/session journeys; do not use production user data.
+1. Create/provide an isolated Supabase QA project and two dedicated test users; configure only its URL, publishable/anon key, and credentials in ignored `.env.e2e`. Do not use the production project.
+2. Revoke the active Vercel automation bypass secret in Project Settings → Deployment Protection → Protection Bypass for Automation.
+3. Configure Supabase Auth Site URL/redirect allowlist for the production origin and an accessible QA mailbox for recovery-email verification.
+4. After authenticated and RLS E2E passes, merge the pushed branch, then verify production health and browser smoke; do not deploy before those gates.
 
 ## Severity definitions
 
