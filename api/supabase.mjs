@@ -7,7 +7,10 @@ export class SupabaseGateway{
     this.serviceKey=env.SUPABASE_SERVICE_ROLE_KEY||'';
   }
   get configured(){
-    try{return new URL(this.url).protocol==='https:'&&Boolean(this.anonKey)}
+    try{
+      const url=new URL(this.url),local=['localhost','127.0.0.1','[::1]'].includes(url.hostname);
+      return Boolean(this.anonKey)&&(url.protocol==='https:'||(local&&url.protocol==='http:'))
+    }
     catch{return false}
   }
   async testConnection(){return this.request('/auth/v1/settings')}

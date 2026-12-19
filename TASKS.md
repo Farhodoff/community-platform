@@ -11,9 +11,9 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 |---|---|
 | P0 — Full codebase audit and critical fixes | IN PROGRESS |
 | P1 — UI interaction and modal audit | IN PROGRESS |
-| P2 — Supabase integration and database audit | IN PROGRESS |
-| P3 — Authentication | BLOCKED |
-| P4 — Profile and account settings | BLOCKED |
+| P2 — Supabase integration and database audit | COMPLETED for current API schema; production deployment pending |
+| P3 — Authentication | COMPLETED locally; production deployment pending |
+| P4 — Profile and account settings | COMPLETED locally for tested profile/progress journeys |
 | P5 — Learning and progress | BLOCKED |
 | P6 — Dashboard and activity | PENDING |
 | P7 — Weekly challenges and projects | PENDING |
@@ -22,7 +22,7 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | P10 — UI/UX and accessibility | PENDING |
 | P11 — PWA and service worker | IN PROGRESS |
 | P12 — Security | IN PROGRESS |
-| P13 — Automated and browser testing | BLOCKED |
+| P13 — Automated and browser testing | COMPLETED locally; production smoke pending |
 | P14 — Vercel and production verification | BLOCKED |
 | P15 — GitHub and documentation | IN PROGRESS |
 
@@ -32,6 +32,7 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 |---|---|
 | Accept existing `.env.local` Supabase publishable variable names in the Node API | COMPLETED |
 | Report Supabase Auth reachability separately from database schema readiness | COMPLETED — local health now reports Supabase/Auth/schema ready |
+| Grant anonymous schema-readiness checks only after confirming table RLS | COMPLETED — migration applied and verified on production and isolated local QA |
 | Protect profile roles with `user_roles` grants, owner RLS, and server-side checks | COMPLETED — live catalog verification passed |
 | Reconcile live profile, progress, and content schema without data loss | COMPLETED — additive migration applied and verification queries passed |
 | Stop caching private API GET responses and clear older private cache on worker activation/logout | COMPLETED — unit and browser E2E verified |
@@ -43,26 +44,26 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 |---|---|---|
 | Vercel Production Supabase variables | COMPLETED | `SUPABASE_URL` and `SUPABASE_ANON_KEY` are configured as hidden Production values; values were not printed. |
 | Live Supabase API schema reconciliation | COMPLETED | Additive migration `20261219173900_reconcile_live_api_schema.sql` applied and recorded without re-execution; all checks in `20261219_verify_live_api_reconciliation.sql` returned true. |
-| QA database isolation | BLOCKED | `.env.e2e` is absent. `.env.local` points to the production Supabase host `tvjbxcuhyogyravgunde.supabase.co`; no separate active Supabase test project is available. Authenticated E2E and data writes must not target production. |
-| Local browser E2E | PARTIAL | Latest `npm run test:e2e`: 9 passed, 4 skipped. Profile dialog X/Escape/overlay, browser-only auth validation, recovery callback token removal/form validation, guest-only profile/progress persistence, search/filter, mobile nav, SW cache cleanup, and local console/network checks passed. Account-backed auth/persistence/RLS/switch tests are present but skipped without isolated QA credentials. |
-| Real authenticated account journey | BLOCKED | No isolated test project or two dedicated test users. Signup/login/session/logout, recovery email/password update, authenticated profile/progress persistence, account switching, and two-user RLS/IDOR tests were not run. Password reset UI/API is implemented; only local validation and API contract tests passed. |
-| Vercel deployment and production health/browser smoke | BLOCKED | Production reports `supabase:false`; the deployed `app.js?v=210` still throws `SyntaxError` for `#.view`. The new branch has the empty-hash guard. Do not deploy to production before authenticated QA. |
+| QA database isolation | COMPLETED locally | `.env.e2e` targets local Docker Supabase; Playwright clears production env vars and rejects production Supabase URLs. No production data was used. |
+| Local browser E2E | COMPLETED | Latest stable `npm run test:e2e`: 16 passed, 0 skipped. Desktop/mobile UI, modal dismissal, service worker cleanup, console/network, auth and persistence journeys passed. |
+| Real authenticated account journey | COMPLETED locally | Two dedicated local accounts passed signup/email confirmation, login/session/logout, recovery/reset, profile/progress persistence, switching, and RLS/IDOR tests. |
+| Vercel deployment and production health/browser smoke | BLOCKED | Production still reports `supabase:false`; prior production browser smoke saw the deployed `app.js?v=210` `#.view` runtime error. New code is not deployed. |
 | Public unpublished content access | COMPLETED locally | Public detail queries now enforce publication filters; regression test covers posts, vacancies, challenges, and projects. Production deploy pending. |
-| Vercel Preview browser smoke | BLOCKED | Preview deployment is Ready but protected; Preview has no Supabase environment variables, and its health reports `supabase:false`. |
-| Vercel automation bypass cleanup | BLOCKED | Protection settings still report one automation bypass. Revoke it under Project Settings → Deployment Protection → Protection Bypass for Automation. |
+| Vercel Preview browser smoke | BLOCKED | Preview is protected and this folder checkout is not linked to a Vercel project. |
+| Vercel automation bypass cleanup | COMPLETED | Revoked the audit-created bypass; subsequent listing returned zero bypass entries. |
 | Production read-only browser smoke | FAILED | Desktop and mobile both load; profile X and mobile navigation work; no failed requests/HTTP errors, but both report runtime `SyntaxError` for `#.view`. Production health is HTTP 200 with `supabase:false`. |
-| Final automated verification | COMPLETED (automated subset) | `npm run verify`: 59 tests pass, syntax/smoke/assets pass; `npm run test:e2e`: 9 pass, 4 account-backed skipped; `npm audit`: 0 vulnerabilities; production-vs-test URL and service-role guards verified. Real auth gates remain blocked. |
+| Final automated verification | COMPLETED locally | `npm run verify`: 61 tests pass; `npm run test:e2e`: 16 passed; `npm audit`: 0 vulnerabilities; `git diff --check` passes; secret env files remain ignored/untracked. |
 | Commit and push | COMPLETED | Fixes and docs are pushed to `fix/production-blockers`, and its remote head matches the local branch. HTTP 403 came from `GH_TOKEN` selecting a READ-only identity; the existing keyring identity with ADMIN succeeded via `gh auth git-credential`. Production/main release remains gated on authenticated QA. |
-| Safe merge to main and production deployment | BLOCKED | Fix branch is a fast-forward from current `main`, but release requirements explicitly require all real E2E gates to pass first. No merge or production deployment performed. |
+| Safe merge to main and production deployment | PENDING | Local auth/E2E gates pass and production schema grants verify; production still reports `supabase:false` until the updated app is deployed. |
 
 ### Isolated E2E safeguards and added coverage
 
 - Playwright now loads `.env.e2e` credentials only for an explicitly separate HTTPS Supabase project; it rejects the production Supabase hostname and service-role keys.
 - If no isolated test project is configured, the local test server explicitly clears Supabase variables instead of inheriting `.env.local`; UI tests run with cloud access disabled.
 - Full browser E2E is restricted to localhost. Do not point the suite at production.
-- Added Supabase recovery-email and password-update routes, a generic recovery message, and a recovery callback modal. Local validation and API contract tests pass; email delivery and real token completion remain unverified.
+- Added Supabase recovery-email and password-update routes, a generic recovery message, and a recovery callback modal. Real local Mailpit email delivery and token password update pass.
 - Recovery callback hash tokens are removed from the URL before showing the reset form; the app now uses a DOM ID lookup instead of a selector built from the untrusted hash.
-- Two-account RLS, session-switch/cache, and authenticated profile/progress tests are implemented but skipped without isolated project credentials.
+- Two-account RLS, session-switch/cache, and authenticated profile/progress tests pass against local isolated Supabase.
 
 ## P1 — Asosiy funksiyalar
 

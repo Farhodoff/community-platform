@@ -3,8 +3,56 @@ import {expect,test} from '@playwright/test';
 test.use({trace:'off'});
 const baseOrigin=new URL(process.env.PLAYWRIGHT_BASE_URL||'http://127.0.0.1:4175').origin;
 const isolatedSupabase=Boolean(process.env.E2E_SUPABASE_URL&&process.env.E2E_SUPABASE_ANON_KEY);
-const emailA=process.env.E2E_SUPABASE_EMAIL,passwordA=process.env.E2E_SUPABASE_PASSWORD;
-const emailB=process.env.E2E_USER_B_EMAIL,passwordB=process.env.E2E_USER_B_PASSWORD;
+const runId=Date.now().toString(36);
+const emailForRun=(email,tag)=>{if(!email)return'';const separator=email.lastIndexOf('@');return separator<0?email:`${email.slice(0,separator)}-${runId}-${tag}${email.slice(separator)}`};
+const emailA=emailForRun(process.env.E2E_SUPABASE_EMAIL,'a'),passwordA=process.env.E2E_SUPABASE_PASSWORD;
+const emailB=emailForRun(process.env.E2E_USER_B_EMAIL,'b'),passwordB=process.env.E2E_USER_B_PASSWORD;
+const mailboxUrl=(process.env.E2E_MAILBOX_URL||'').replace(/\/$/,'');
+
+async function waitForAuthLink(page,email,type){
+  if(!mailboxUrl)throw new Error('E2E_MAILBOX_URL local test mailbox uchun sozlanmagan.');
+  for(let attempt=0;attempt<40;attempt++){
+    const inbox=await page.request.get(`${mailboxUrl}/api/v1/messages`);
+    if(inbox.ok()){
+      const listed=await inbox.json(),messages=listed.messages||[];
+      for(const message of messages){
+        const recipients=(message.To||[]).map(recipient=>recipient.Address?.toLowerCase());
+        if(!message.ID||!recipients.includes(email.toLowerCase()))continue;
+        const detailResponse=await page.request.get(`${mailboxUrl}/api/v1/message/${encodeURIComponent(message.ID)}`);
+        if(!detailResponse.ok())continue;
+        const detail=await detailResponse.json();
+        const content=[detail.HTML,detail.Text,detail.Snippet,JSON.stringify(detail)].filter(Boolean).join('\n');
+        for(const candidate of content.match(/https?:\/\/[^\s"'<>\\]+/g)||[]){
+          const href=candidate.replace(/&amp;/g,'&').replace(/\\u003d/g,'=').replace(/\\u0026/g,'&').replace(/[),.]+$/,'');
+          try{const parsed=new URL(href);if(parsed.searchParams.get('type')===type)return href}catch{}
+        }
+      }
+    }
+    await page.waitForTimeout(500);
+  }
+  throw new Error(`Local test mailbox did not receive a ${type} link for the dedicated QA account.`);
+}
+
+async function signupAndConfirm(page,{email,name,password}){
+  await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
+  await page.locator('#cloudLogin').click();
+  await page.locator('#cloudAuthName').fill(name);
+  await page.locator('#cloudAuthEmail').fill(email);
+  await page.locator('#cloudAuthPassword').fill(password);
+  await page.locator('#cloudSignup').click();
+  await expect(page.locator('#toast')).toContainText('Account yaratildi');
+  const confirmationLink=await waitForAuthLink(page,email,'signup');
+  await page.goto(confirmationLink);
+  await page.waitForURL(url=>url.origin===baseOrigin);
+  await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
+  await page.locator('#cloudLogin').click();
+  await page.locator('#cloudAuthEmail').fill(email);
+  await page.locator('#cloudAuthPassword').fill(password);
+  await page.locator('#cloudAuthForm button[type="submit"]').click();
+  await expect(page.locator('#cloudLogout')).toBeVisible();
+}
 
 test.beforeEach(async({page})=>{
   const healthResponse=page.waitForResponse(response=>response.url().endsWith('/api/v1/health'));
@@ -48,19 +96,39 @@ test('login and registration forms enforce browser validation without sending cr
   expect(await page.locator('#cloudSignup').isDisabled()).toBe(!isolatedSupabase);
 });
 
+test('real signup confirms email and automatically creates the profile',async({page})=>{
+  test.skip(!isolatedSupabase||!emailA||!passwordA||!mailboxUrl,'An isolated local Supabase project, QA credentials, and Inbucket mailbox are required.');
+  await signupAndConfirm(page,{email:emailA,name:'QA User A',password:passwordA});
+  const token=await page.evaluate(()=>window.AEUCloud.session.access_token);
+  const response=await page.request.get(`${baseOrigin}/api/v1/auth/me`,{headers:{Authorization:`Bearer ${token}`}});
+  expect(response.ok()).toBe(true);
+  expect((await response.json()).profile.name).toBe('QA User A');
+  await page.locator('#cloudLogout').click();
+});
+
+test('second real QA account confirms email independently',async({page})=>{
+  test.skip(!isolatedSupabase||!emailB||!passwordB||!mailboxUrl,'An isolated local Supabase project, second QA account, and Inbucket mailbox are required.');
+  await signupAndConfirm(page,{email:emailB,name:'QA User B',password:passwordB});
+  await page.locator('#cloudLogout').click();
+});
+
 test('dedicated QA account can log in, persist its session, and log out',async({page})=>{
-    test.skip(!isolatedSupabase||!emailA||!passwordA,'Isolated QA project and credentials must be set in ignored .env.e2e');
-    await page.locator('.nav-item[data-view="integrations"]').click();
-    await page.locator('[data-integration-tab="cloud-admin"]').click();
-    await page.locator('#cloudLogin').click();
-    await page.locator('#cloudAuthEmail').fill(emailA);
-    await page.locator('#cloudAuthPassword').fill(passwordA);
-    await page.locator('#cloudAuthForm button[type="submit"]').click();
-    await expect(page.locator('#cloudLogout')).toBeVisible();
-    await page.reload();
-    await expect(page.locator('#cloudLogout')).toBeVisible();
-    await page.locator('#cloudLogout').click();
-    await expect(page.locator('#cloudSessionState')).toContainText('Admin account ulanmagan');
+  test.skip(!isolatedSupabase||!emailA||!passwordA,'Isolated QA project and credentials must be set in ignored .env.e2e');
+  await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
+  await page.locator('#cloudLogin').click();
+  await page.locator('#cloudAuthEmail').fill(emailA);
+  await page.locator('#cloudAuthPassword').fill(passwordA);
+  await page.locator('#cloudAuthForm button[type="submit"]').click();
+  await expect(page.locator('#cloudLogout')).toBeVisible();
+  const persistedSession=page.waitForResponse(response=>response.url().endsWith('/api/v1/auth/me'));
+  await page.reload();
+  expect((await persistedSession).ok()).toBe(true);
+  await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
+  await expect(page.locator('#cloudLogout')).toBeVisible();
+  await page.locator('#cloudLogout').click();
+  await expect(page.locator('#cloudSessionState')).toContainText('Admin account ulanmagan');
 });
 
 test('authenticated profile and roadmap progress persist in the isolated QA database',async({page})=>{
@@ -86,9 +154,12 @@ test('authenticated profile and roadmap progress persist in the isolated QA data
   await page.locator('.nav-item[data-view="roadmap"]').click();
   const firstTopic=page.locator('#topicPanel [data-topic]').first();
   const topicId=await firstTopic.getAttribute('data-topic');
+  const progressSave=page.waitForResponse(response=>response.url().endsWith('/api/v1/progress')&&response.request().method()==='PUT');
   await firstTopic.check();
+  expect((await progressSave).ok()).toBe(true);
   await page.reload();
   await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
   await expect(page.locator('#cloudLogout')).toBeVisible();
   await page.locator('.nav-item[data-view="roadmap"]').click();
   await expect(page.locator(`#topic-${topicId}`)).toBeChecked();
@@ -102,7 +173,7 @@ test('authenticated profile and roadmap progress persist in the isolated QA data
 
 test('two isolated QA users cannot read each other profile or roadmap progress',async({page})=>{
   test.skip(!isolatedSupabase||!emailA||!passwordA||!emailB||!passwordB,'An isolated QA project and two test users are required in ignored .env.e2e');
-  const signIn=async(email,password)=>{const response=await page.request.post(`${baseOrigin}/api/v1/auth/login`,{data:{email,password}});expect(response.ok()).toBe(true);return response.json()};
+  const signIn=async(email,password)=>{const response=await page.request.post(`${baseOrigin}/api/v1/auth/login`,{data:{email,password}});expect(response.status(),'isolated QA account login response').toBe(200);return response.json()};
   const userA=await signIn(emailA,passwordA),userB=await signIn(emailB,passwordB);
   expect(userA.user.id).not.toBe(userB.user.id);
   const topicId=`e2e-isolation-${Date.now()}`;
@@ -120,7 +191,7 @@ test('two isolated QA users cannot read each other profile or roadmap progress',
 
 test('switching isolated test users clears private cache and uses the next account session',async({page})=>{
   test.skip(!isolatedSupabase||!emailA||!passwordA||!emailB||!passwordB,'An isolated QA project and two test users are required in ignored .env.e2e');
-  const login=async(email,password)=>{await page.locator('#cloudLogin').click();await page.locator('#cloudAuthEmail').fill(email);await page.locator('#cloudAuthPassword').fill(password);await page.locator('#cloudAuthForm button[type="submit"]').click();await expect(page.locator('#cloudLogout')).toBeVisible();return page.evaluate(()=>window.AEUCloud.session.user.id)};
+  const login=async(email,password)=>{const authResponse=page.waitForResponse(response=>response.url().endsWith('/api/v1/auth/login'));await page.locator('#cloudLogin').click();await page.locator('#cloudAuthEmail').fill(email);await page.locator('#cloudAuthPassword').fill(password);await page.locator('#cloudAuthForm button[type="submit"]').click();expect((await authResponse).status(),'account-switch login response').toBe(200);await expect(page.locator('#cloudLogout')).toBeVisible();return page.evaluate(()=>window.AEUCloud.session.user.id)};
   await page.locator('.nav-item[data-view="integrations"]').click();
   await page.locator('[data-integration-tab="cloud-admin"]').click();
   const firstId=await login(emailA,passwordA);
@@ -131,7 +202,33 @@ test('switching isolated test users clears private cache and uses the next accou
   expect(secondId).not.toBe(firstId);
 });
 
-test('password recovery clears the callback token from the URL and validates both password fields',async({page})=>{
+test('real password recovery email resets the password and allows a new login',async({page})=>{
+  test.skip(!isolatedSupabase||!emailA||!passwordA||!mailboxUrl,'Isolated local Supabase, a confirmed QA account, and Inbucket mailbox are required.');
+  await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
+  await page.locator('#cloudLogin').click();
+  await page.locator('#cloudAuthEmail').fill(emailA);
+  await page.locator('#cloudForgotPassword').click();
+  await expect(page.locator('#toast')).toContainText('Agar bu email ro‘yxatdan o‘tgan bo‘lsa');
+  const recoveryLink=await waitForAuthLink(page,emailA,'recovery');
+  await page.goto(recoveryLink);
+  await expect(page.locator('#passwordResetDialog')).toHaveJSProperty('open',true);
+  expect(page.url()).not.toContain('access_token');
+  const newPassword=`Qa-${runId}-Password9!`;
+  await page.locator('#resetPassword').fill(newPassword);
+  await page.locator('#resetPasswordConfirm').fill(newPassword);
+  await page.locator('#passwordResetForm button[type="submit"]').click();
+  await expect(page.locator('#toast')).toContainText('Parol yangilandi');
+  await page.locator('.nav-item[data-view="integrations"]').click();
+  await page.locator('[data-integration-tab="cloud-admin"]').click();
+  await page.locator('#cloudLogin').click();
+  await page.locator('#cloudAuthEmail').fill(emailA);
+  await page.locator('#cloudAuthPassword').fill(newPassword);
+  await page.locator('#cloudAuthForm button[type="submit"]').click();
+  await expect(page.locator('#cloudLogout')).toBeVisible();
+});
+
+test('recovery callback clears the URL token and validates both password fields',async({page})=>{
   await page.goto(`${baseOrigin}/?e2e-recovery=1#access_token=not-a-real-token&type=recovery`);
   const dialog=page.locator('#passwordResetDialog');
   await expect(dialog).toHaveJSProperty('open',true);

@@ -1,25 +1,25 @@
 # Release checklist — joriy holat
 
-Local checks: 2026-12-19. Bu checklist production release approval emas.
+Local checks: 2026-12-19. This checklist is not production release approval.
 
-- [x] `npm run verify` — syntax, 59 automated tests, smoke test va asset audit
-- [x] `npm run test:e2e` — 9 local Chromium tests PASS; 4 account-backed tests skipped
-- [x] `npm audit` — 0 dependency vulnerabilities
+- [x] `npm run verify` — syntax, 61 automated tests, smoke test va asset audit
+- [x] `npm run test:e2e` — 16 Playwright tests PASS, 0 skipped; local isolated Supabase/Mailpit
+- [x] `npm audit --audit-level=low` — 0 dependency vulnerabilities
 - [x] `git diff --check`
-- [x] Service Worker API cache regression testlari
-- [x] Modal lifecycle regression testlari
-- [x] Supabase live schema reconciliation migration va verification — [`DATABASE.md`](./DATABASE.md)
-- [ ] Dedicated isolated QA Supabase project and two QA accounts; `.env.e2e` absent and local config targets production host
-- [ ] Real signup/login/logout/session persistence, password recovery email/token completion, profile/progress persistence, account switch, and two-user RLS/IDOR tests
-- [x] Production URL HTTP 200 va deployment Ready tekshirildi (bu browser E2E emas)
-- [ ] Production browser console/network smoke PASS — current deploy has `#.view` JavaScript runtime error on desktop and mobile
-- [x] Vercel Production Supabase environment variable names set; values hidden
-- [ ] Production `/api/v1/health` — current deploy `supabase:false`; redeploydan keyin `supabaseConnected:true`, `databaseReady:true` bo‘lishi shart
-- [ ] Revoke the still-active Vercel automation bypass secret in Project Settings → Deployment Protection
-- [ ] Manual email-confirmation va real password-reset email/token flow; implementation has local contract/UI checks only
-- [x] Fix branch pushed to `fix/production-blockers`
-- [ ] Dedicated QA project values and two test users configured in ignored `.env.e2e`; never use production project
-- [ ] Preview deployment browser test — deployment is protected and Preview has no Supabase variables
-- [ ] Main branch production release — real authenticated QA PASS bo‘lmaguncha bloklangan
+- [x] Secret files `.env.local` and `.env.e2e` ignored and untracked
+- [x] Real local signup, email confirmation, login/session/logout, recovery email and password reset
+- [x] Authenticated profile and roadmap progress persistence
+- [x] Two-user profile/progress RLS and IDOR isolation
+- [x] Account switching, Service Worker private-cache cleanup, modal X/Escape/overlay, mobile nav
+- [x] Revoke the audit-created Vercel automation bypass; subsequent listing returned zero entries
+- [x] Earlier live API schema reconciliation migration and verification (not repeated)
+- [x] Production health-readiness grant migration and verification
+- [x] Verify hidden Production `SUPABASE_URL` and `SUPABASE_ANON_KEY` names without reading values
+- [ ] Push verified release changes to `fix/production-blockers`
+- [ ] Fast-forward merge the verified branch to `main` and trigger Vercel Production deployment
+- [ ] Production `/api/v1/health` returns `supabase:true` and schema readiness
+- [ ] Production desktop/mobile browser smoke passes without console, network, or runtime errors
+- [ ] Review and verify production Supabase Auth redirect URLs
+- [ ] Production release readiness approval
 
-Release gate: isolated authenticated QA, revoked bypass secret, production `supabase:true`, and clean production browser smoke must all pass before merging or releasing. Current status: BLOCKED; production health is `supabase:false`.
+**Release gate: BLOCKED pending deployment.** Production health currently returns HTTP 200 with `supabase:false` because production still serves the pre-fix app. The production database migration is applied and verified; no merge or deployment has been performed yet.
