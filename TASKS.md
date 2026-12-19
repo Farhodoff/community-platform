@@ -12,9 +12,9 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | P0 — Full codebase audit and critical fixes | IN PROGRESS |
 | P1 — UI interaction and modal audit | IN PROGRESS |
 | P2 — Supabase integration and database audit | IN PROGRESS |
-| P3 — Authentication | IN PROGRESS |
-| P4 — Profile and account settings | IN PROGRESS |
-| P5 — Learning and progress | IN PROGRESS |
+| P3 — Authentication | BLOCKED |
+| P4 — Profile and account settings | BLOCKED |
+| P5 — Learning and progress | BLOCKED |
 | P6 — Dashboard and activity | PENDING |
 | P7 — Weekly challenges and projects | PENDING |
 | P8 — Community posts and vacancies | PENDING |
@@ -22,8 +22,8 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 | P10 — UI/UX and accessibility | PENDING |
 | P11 — PWA and service worker | IN PROGRESS |
 | P12 — Security | IN PROGRESS |
-| P13 — Automated and browser testing | IN PROGRESS |
-| P14 — Vercel and production verification | IN PROGRESS |
+| P13 — Automated and browser testing | BLOCKED |
+| P14 — Vercel and production verification | BLOCKED |
 | P15 — GitHub and documentation | IN PROGRESS |
 
 ### Confirmed security and reliability fixes
@@ -43,15 +43,17 @@ evidence are tracked in [AUDIT.md](./AUDIT.md).
 |---|---|---|
 | Vercel Production Supabase variables | COMPLETED | `SUPABASE_URL` and `SUPABASE_ANON_KEY` are configured as hidden Production values; values were not printed. |
 | Live Supabase API schema reconciliation | COMPLETED | Additive migration `20261219173900_reconcile_live_api_schema.sql` applied and recorded without re-execution; all checks in `20261219_verify_live_api_reconciliation.sql` returned true. |
-| Local Supabase health | COMPLETED | `/api/v1/health`: `supabase:true`, `supabaseConnected:true`, `databaseReady:true`. |
-| Local browser E2E | COMPLETED | 8 Playwright tests passed; the dedicated-account session test is skipped until credentials are configured. Coverage includes modal X/Escape/overlay, auth validation/error paths, guest profile/progress persistence, search/filter, mobile navigation, service-worker private-cache cleanup, console/network checks. |
-| Real authenticated account journey | BLOCKED | Requires a dedicated non-production QA account configured only in ignored `.env.e2e`; no password was entered into source or GitHub. |
+| QA database isolation | BLOCKED | `.env.e2e` is absent. `.env.local` points to the production Supabase host `tvjbxcuhyogyravgunde.supabase.co`; no separate active Supabase test project is available. Authenticated E2E and data writes must not target production. |
+| Local browser E2E | PARTIAL | Latest `npm run test:e2e`: 8 passed, 1 skipped. Profile dialog X/Escape/overlay, invalid/error auth form paths, guest-only profile/progress persistence, search/filter, mobile nav, direct SW private-cache cleanup message, and local console/network checks passed. These do not establish successful auth or authenticated persistence. |
+| Real authenticated account journey | BLOCKED | No isolated test project or two dedicated test users. Signup/login/session/logout, password reset, authenticated profile/progress persistence, account switching, and two-user RLS/IDOR tests were not run. Password-reset UI/API is not implemented. |
 | Vercel deployment and production health/browser smoke | BLOCKED | Production reports `supabase:false`; the deployed `app.js?v=210` still throws `SyntaxError` for `#.view`. The new branch has the empty-hash guard. Do not deploy to production before authenticated QA. |
 | Public unpublished content access | COMPLETED locally | Public detail queries now enforce publication filters; regression test covers posts, vacancies, challenges, and projects. Production deploy pending. |
 | Vercel Preview browser smoke | BLOCKED | Preview deployment is Ready but protected; Preview has no Supabase environment variables, and its health reports `supabase:false`. |
-| Vercel automation bypass cleanup | BLOCKED | `vercel curl` created a persistent automation bypass secret. Revoke it under Project Settings → Deployment Protection → Protection Bypass for Automation. |
-| Final verification | COMPLETED | `npm run verify`: 55 tests; `npm run test:e2e`: 8 passed / 1 skipped; `npm audit`: 0 vulnerabilities; secret ignore and `git diff --check` passed. |
+| Vercel automation bypass cleanup | BLOCKED | Protection settings still report one automation bypass. Revoke it under Project Settings → Deployment Protection → Protection Bypass for Automation. |
+| Production read-only browser smoke | FAILED | Desktop and mobile both load; profile X and mobile navigation work; no failed requests/HTTP errors, but both report runtime `SyntaxError` for `#.view`. Production health is HTTP 200 with `supabase:false`. |
+| Final automated verification | COMPLETED (automated subset only) | `npm run verify`: 55 tests; `npm run test:e2e`: 8 passed / 1 skipped; `npm audit`: 0 vulnerabilities; `git diff --check` passed. Release gates remain blocked. |
 | Commit and push | COMPLETED | Fixes and docs are pushed to `fix/production-blockers`, and its remote head matches the local branch. HTTP 403 came from `GH_TOKEN` selecting a READ-only identity; the existing keyring identity with ADMIN succeeded via `gh auth git-credential`. Production/main release remains gated on authenticated QA. |
+| Safe merge to main and production deployment | BLOCKED | Fix branch is a fast-forward from current `main`, but release requirements explicitly require all real E2E gates to pass first. No merge or production deployment performed. |
 
 ## P1 — Asosiy funksiyalar
 

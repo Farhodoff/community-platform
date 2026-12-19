@@ -20,6 +20,16 @@ working record; statuses reflect evidence available so far, not production readi
 | AEU-010 | Medium | Public content detail requests filtered only by ID, bypassing the publication filter used by collection reads. Public detail queries now retain the `is_published`/`is_active` filter; a regression test covers posts, vacancies, challenges, and projects. | COMPLETED locally; production deployment pending |
 | AEU-011 | Medium | Authenticated Vercel CLI health check created a persistent automation deployment-protection bypass secret for the project. It is not stored in the repository. | BLOCKED — revoke the generated secret in Project Settings → Deployment Protection → Protection Bypass for Automation |
 
+## Final release gate (2026-12-19)
+
+- Current `.env.e2e` is absent. `.env.local` targets the production Supabase project, so authenticated test execution is unsafe and was not attempted.
+- Latest automated verification: 55 unit/regression tests pass; local Playwright has 8 passing UI/local-storage tests and 1 skipped real-account test; `npm audit` reports 0 vulnerabilities.
+- Signup/login/logout/session, password reset, authenticated profile/progress persistence, account switching, and two-user RLS/IDOR tests are not verified. Password reset UI/API is not present.
+- Production health returns HTTP 200 but `supabase:false`. Production browser smoke found the old `app.js?v=210` `#.view` selector runtime error in desktop and mobile contexts.
+- Project protection settings still show one automation bypass secret. Preview has no Supabase configuration and remains protected.
+- Fix branch is pushed and is a fast-forward from `main`, but no merge or production deployment was performed because release gates are not satisfied.
+- **Release status: BLOCKED — not production ready.**
+
 ## Audit coverage
 
 | Area | Status | Evidence / limitation |
