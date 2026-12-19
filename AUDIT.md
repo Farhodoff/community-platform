@@ -18,6 +18,7 @@ working record; statuses reflect evidence available so far, not production readi
 | AEU-008 | High | Live catalogs confirmed `profiles.full_name`, `user_progress.lesson_id/status`, and content field names differ from the API contract; required tables were absent. Added a data-preserving compatibility migration, mapped the API to live names, and added readiness checks. | COMPLETED — live migration applied and all verification flags passed |
 | AEU-009 | Medium | On a fresh page with no URL hash, startup queried the invalid selector `#.view`; the uncaught selector error stopped initialization before Service Worker registration. Guarded the lookup when the hash is empty. | COMPLETED — browser console and Service Worker E2E passed |
 | AEU-010 | Medium | Public content detail requests filtered only by ID, bypassing the publication filter used by collection reads. Public detail queries now retain the `is_published`/`is_active` filter; a regression test covers posts, vacancies, challenges, and projects. | COMPLETED locally; production deployment pending |
+| AEU-011 | Medium | Authenticated Vercel CLI health check created a persistent automation deployment-protection bypass secret for the project. It is not stored in the repository. | BLOCKED — revoke the generated secret in Project Settings → Deployment Protection → Protection Bypass for Automation |
 
 ## Audit coverage
 

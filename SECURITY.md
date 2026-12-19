@@ -27,5 +27,6 @@
 | AEU-008 | High | Live profile/progress/content schema mismatch additive migration bilan reconcile qilindi va live verification’dan o‘tdi. |
 | AEU-009 | Medium | Empty URL hash startup selector error Service Worker registration’ni to‘xtatgan; guard qo‘shildi va browser test PASS. |
 | AEU-010 | Medium | Public content detail endpointlari unpublished yozuvlarni ID orqali qaytarishi mumkin edi; public publication filters endi detail query’larda ham ishlaydi, regression test qo‘shildi. Production deploy kutilmoqda. |
+| AEU-011 | Medium | Protected-preview health check vaqtida Vercel CLI persistent automation bypass secret yaratdi. U source control’ga kiritilmagan; Project Settings → Deployment Protection’dan revoke qilish manual blocker bo‘lib qolmoqda. |
 
 Kelajakdagi production migrationlarni alohida review va verification bilan qo‘llang. Secret, service-role key yoki user tokenlarini frontendga va loglarga chiqarmang.
