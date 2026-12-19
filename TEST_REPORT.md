@@ -17,7 +17,7 @@ Updated: 2026-12-19
 | `.env.local` | IGNORED and not tracked by Git |
 | `.env.e2e` | IGNORED and not tracked by Git |
 | Public content detail visibility regression | PASS — publication filters are enforced for ID-based reads of posts, vacancies, challenges, and projects |
-| Fix branch commits and push | PASS — latest commit `fe85782` is pushed to `fix/production-blockers` using the existing authorized keyring identity |
+| Fix branch commits and push | PASS — changes are pushed to `fix/production-blockers` using the existing authorized keyring identity |
 | GitHub 403 root cause | RESOLVED — `GH_TOKEN` selected `farhod-io` (READ); `Farhodoff` keyring identity has ADMIN |
 | Branch Vercel deployment | READY — preview deployment built; Vercel Deployment Protection prevents unauthenticated browser access |
 | Preview health | BLOCKED — no Preview Supabase variables; health reports `supabase:false` |

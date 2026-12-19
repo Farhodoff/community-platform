@@ -16,7 +16,7 @@ Local checks: 2026-12-19. Bu checklist production release approval emas.
 - [ ] Production `/api/v1/health` — current deploy `supabase:false`; redeploydan keyin `supabaseConnected:true`, `databaseReady:true` bo‘lishi shart
 - [ ] Remove generated Vercel automation bypass secret in Project Settings → Deployment Protection
 - [ ] Manual email-confirmation va password-reset flow
-- [x] Fix branch pushed to `fix/production-blockers` (latest commit `fe85782`)
+- [x] Fix branch pushed to `fix/production-blockers`
 - [ ] Dedicated QA account `.env.e2e` configuration (file not present)
 - [ ] Preview deployment browser test — deployment is protected and Preview has no Supabase variables
 - [ ] Main branch production release — real authenticated QA PASS bo‘lmaguncha bloklangan
